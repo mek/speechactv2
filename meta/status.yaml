@@ -1,6 +1,6 @@
 revision: 1
 updated: 2026-12-16
-stage: v0.2.0 operational speech-act model (release commit)
+stage: v0.2.0 released (tag v0.2.0 on e74f31a)
 state: approved
-next_action: Tag v0.2.0 on this commit after the CI run passes (D-0014, sa-2026-12-16-013)
-waiting_on: none
+next_action: Choose the next scope (ROADMAP v0.3.0 or other work)
+waiting_on: principal

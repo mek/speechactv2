@@ -31,11 +31,9 @@ Fix: re-copy when the source changes and note the version in `CHANGELOG.md`.
 
 ## Releases
 
-### No release tag exists
+### The v0.2.0 tag is not signed
 
-`git tag -l` is empty and `git ls-remote --tags origin` returned nothing (checked 2026-12-16), but `CHANGELOG.md` has a dated `[v0.1.0-governance-seed]` entry. The remote `main` was at `c435a57`; later commits are local only.
-
-Decided in D-0014: v0.1.0 is not tagged retroactively; the changelog and roadmap say it was never tagged. The v0.2.0 tag is pending (`sa-2026-12-16-011`).
+The tag is annotated and pushed, but not cryptographically signed. `v0.1.0-governance-seed` was never tagged and is not tagged retroactively (D-0014).
 
 ## Spec
 
@@ -51,4 +49,4 @@ Not yet accepted via a speech act.
 
 ### Parts of the GitHub CI are untested
 
-The `validate` job passed on a branch push (`vr-2026-12-16-003`). The `package` job runs only on tags and has never run on a GitHub runner; it was exercised locally on macOS only. The workflow was not linted with `actionlint`. The GitLab SAST and secret-detection jobs have no equivalent, and GitHub secret scanning is a repository setting that was not checked. `.gitlab-ci.yml` is legacy and untested.
+The `validate` and `package` jobs passed on the `v0.2.0` tag run (`vr-2026-12-16-005`). The workflow was not linted with `actionlint`. The GitLab SAST and secret-detection jobs have no equivalent, and GitHub secret scanning is a repository setting that was not checked. `.gitlab-ci.yml` is legacy and untested.

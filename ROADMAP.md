@@ -11,7 +11,7 @@ Establish the canonical governance seed package.
 - GitLab CI governance validation
 - Formal specification (speechact-v2.md)
 
-## v0.2.0 — Operational Speech-Act Model (in progress)
+## v0.2.0 — Operational Speech-Act Model — 2026-12-16 (current)
 
 Align the governance seed with the `speechact` skill v0.2.0.
 

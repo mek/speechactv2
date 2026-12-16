@@ -1,0 +1,8 @@
+id: vr-2026-12-16-005
+date: 2026-12-16
+commit: e74f31a
+platform: GitHub Actions runner image ubuntu-26.04 version 20261111.635, gate inside alpine:latest digest sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+command: GitHub Actions tag run 49890094553 for tag v0.2.0 with jobs validate and package, and branch run 49889966116 on the same commit; the package artifact was downloaded and unpacked in an alpine container for an adopter smoke test
+result: both runs passed validate with speechacts 17 records valid, status OK in state approved with 4 records, and 39 tests passed and 0 failed; package job success; artifact governance-seed-package 31386 bytes holds one top directory with governance-seed, 2 tools, README, CHANGELOG, LICENSE and none of the repo-only files; adopter smoke test OK
+outcome: pass
+not_verified: actionlint on the workflow; GitHub secret scanning setting; SAST coverage; use of the package by a repository other than this one; a signature on the tag (it is annotated, not signed); the legacy .gitlab-ci.yml

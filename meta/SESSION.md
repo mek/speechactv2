@@ -2,12 +2,12 @@
 
 ## Branch
 
-`main` (local; not pushed)
+`main` (in sync with `origin/main`)
 
 ## Last Completed Work
 
 - CI moved to GitHub Actions: `.github/workflows/governance.yml`, D-0015, `sa-012` (accepted). The `validate` job passed on push (`vr-003`).
-- Release decision recorded (D-0014, `sa-011` accepted). `main` pushed to `origin`; no tag.
+- Released `v0.2.0`: annotated tag on `e74f31a` pushed; CI passed on the commit and the tag (`vr-005`). `sa-011` done; `sa-013` is the release declaration.
 - Machine-readable state: `meta/status.yaml`, `meta/verifications/`, `tools/check-status.sh`, 22 status fixtures (`sa-010`, D-0013). Uncommitted.
 - `sa-009` done: `examples/minimal-repo` is generic; the two repo-specific records moved to `speechacts/` unchanged (`574db28`).
 - Decisions applied: optional `accepted_by` on records (`sa-008`, D-0012); status and date on every `DECISIONS.md` entry; `sa-009` recorded as a draft. Remote tags checked: none exist.
@@ -20,7 +20,7 @@
 
 ## Current Status
 
-Position: `meta/status.yaml`. Latest verification: `meta/verifications/`. `main` is pushed to `origin`; the GitHub Actions `validate` job has passed (`vr-2026-12-16-003`). No tag exists.
+Position: `meta/status.yaml`. Latest verification: `meta/verifications/`. `v0.2.0` is tagged and pushed; see Last Completed Work.
 
 ## Immediate Next Task
 
