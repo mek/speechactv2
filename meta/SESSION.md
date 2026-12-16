@@ -11,6 +11,7 @@
 - `sa-003` done: installed skill replaced (`~/.local/share/speechact`, shared by four client symlinks; backup `~/.local/share/speechact.pre-0.2.0`).
 - `sa-004` done: copy-safe seed, wrapped release package, `GOVERNANCE_ROOT` (D-0009). Committed as `90181e8`.
 
+- `sa-006` done: record integrity checks, fixtures, `tests/run-tests.sh` (D-0011); suite verified by mutation
 - `sa-005` done: release gate defined once in `AGENTS.md` (D-0010)
 
 ## Current Status
@@ -19,4 +20,4 @@ Working tree clean except this `meta/` update. Nothing tagged or pushed. Validat
 
 ## Immediate Next Task
 
-`sa-2026-12-16-006`: validator fixtures, test runner, and record-integrity checks.
+`sa-2026-12-16-007`: low-priority audit findings and upstream report (see `STATUS.md`; two of its items are already done).

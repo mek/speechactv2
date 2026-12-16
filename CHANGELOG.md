@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `check-speechacts.sh` record integrity checks: minimum summary length, unknown fields, unique ids, id matching the file name, resolvable `supersedes`. It accepts quoted values and CRLF line endings and takes directories as arguments.
+- `tests/run-tests.sh` and fixtures under `tests/fixtures/` (D-0011); `.gitattributes` keeps the CRLF fixture unchanged.
 - Bundled `speechact` skill (v0.2.0) at `canonical/governance-seed/skills/speechact/`, including optional policy-as-code assets.
 - `SPEECHACT.md`: Operational Acts section covering direction of fit, the Felicity Gate, infelicity classes, and the anti-smuggling rule.
 - `AGENTS.md`: Authority and Precedence and Felicity Gate sections.
@@ -12,6 +14,8 @@
 - MIT License metadata for the repository and governance seed.
 
 ### Changed
+- `package-release.sh`, CI, and this repository's release gate also run `tests/run-tests.sh`.
+- Spec invariant 2, `tests/semantic/README.md`, and the roadmap describe the checks the script performs; v0.3.0 keeps full schema validation only.
 - Release gate defined once in `AGENTS.md`; `release-policy.md`, `drift-check.md`, `prompts/release.md`, the spec, and the README reference it. This repository's extension (`check-canonical-sync.sh`) is declared in `ARCHITECTURE.md` (D-0010).
 - Release package layout: one wrapped directory holding `governance-seed/`, `tools/` (two validation scripts), and `README.md`, `CHANGELOG.md`, `LICENSE`. The archive directory no longer carries a `tmp-` prefix (D-0009).
 - `check-docs-freshness.sh` reads the seed location from `GOVERNANCE_ROOT`; the `LICENSE` check moved to `package-release.sh`.

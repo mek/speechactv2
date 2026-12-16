@@ -19,6 +19,7 @@ Current phase: **v0.1.0-governance-seed**
 | `tools/check-docs-freshness.sh` | Complete |
 | `tools/check-speechacts.sh` | Complete |
 | `tools/check-canonical-sync.sh` | Complete |
+| `tests/run-tests.sh` and `tests/fixtures/` | Complete |
 | `tools/package-release.sh` | Complete |
 | Root-level dogfood copies | Complete |
 | `canonical/governance-seed/skills/speechact/` | Complete (verbatim snapshot) |
@@ -36,8 +37,8 @@ Obligations from accepted `commissive` speech acts. The record lifecycle has no 
 | `sa-2026-12-16-003` | Replace the installed pre-0.2.0 skill with 0.2.0 | Done 2026-12-16: `~/.local/share/speechact` matches the source (`diff -r` clean); backup at `~/.local/share/speechact.pre-0.2.0` |
 | `sa-2026-12-16-004` | Copy-safe seed and self-sufficient release package | Done 2026-12-16 (see `CHANGELOG.md` Unreleased, D-0009) |
 | `sa-2026-12-16-005` | One release gate referenced everywhere | Done 2026-12-16 (D-0010) |
-| `sa-2026-12-16-006` | Validator fixtures and record-integrity checks | Open |
-| `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Open |
+| `sa-2026-12-16-006` | Validator fixtures and record-integrity checks | Done 2026-12-16 (D-0011) |
+| `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Open (the `check-speechacts.sh` warning text and filename splitting were fixed under `sa-006`) |
 
 ## Validation
 
@@ -47,6 +48,7 @@ Run before any release:
 sh tools/check-docs-freshness.sh
 sh tools/check-speechacts.sh
 sh tools/check-canonical-sync.sh
+sh tests/run-tests.sh
 ```
 
 ## Next

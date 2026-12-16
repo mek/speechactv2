@@ -64,5 +64,5 @@ See `canonical/governance-seed/prompts/README.md` for the full conceptual model 
 - All speech act records must pass `check-speechacts.sh`.
 - No canonical authority file may redefine a concern owned by another canonical authority file.
 - Tags must correspond to a `CHANGELOG.md` entry.
-- The release gate for this repository is the seed's gate (`AGENTS.md`, "Before Releasing") plus `check-canonical-sync.sh` (D-0006). CI and `package-release.sh` run all three scripts.
+- The release gate for this repository is the seed's gate (`AGENTS.md`, "Before Releasing") plus `check-canonical-sync.sh` (D-0006) and `tests/run-tests.sh` (D-0011). CI and `package-release.sh` run all of them.
 - Files in `canonical/governance-seed/` describe locations by role, never by this repository's paths or name.

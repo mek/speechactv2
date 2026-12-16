@@ -2,8 +2,7 @@
 
 ## Immediate (accepted commissives)
 
-1. `sa-006` — validator fixtures, test runner, record-integrity checks (duplicate ids, id/filename, summary length, `supersedes`, unknown fields, quoted values, CRLF)
-2. `sa-007` — low-priority audit findings; report skill-side gaps upstream
+1. `sa-007` — low-priority audit findings; report skill-side gaps upstream
 
 ## Waiting on the principal
 
@@ -22,6 +21,6 @@
 ## Roadmap
 
 - v0.2.0 — Operational speech-act model and bundled skill (work done, unreleased)
-- v0.3.0 — Schema-based record validation, including integrity checks from `sa-006`
+- v0.3.0 — Full schema-based record validation (integrity checks already ship in v0.2.0)
 - v0.4.0 — Governance drift detection (`check-drift.sh`)
 - v1.0.0 — Stable API, migration guide

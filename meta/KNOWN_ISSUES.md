@@ -2,11 +2,9 @@
 
 ## Tools
 
-### check-speechacts.sh is a grep-based check
+### check-speechacts.sh is line-based, not a YAML parser
 
-Observed with fixtures: it accepts duplicate ids, id/filename mismatch, a one-character summary, a dangling `supersedes`, and unknown fields. It wrongly rejects quoted values (`status: "accepted"`) and CRLF line endings. Its loop splits on spaces in paths. Its no-records warning mentions only `examples/` and `metadata/records/`.
-
-Scope: `sa-006` (integrity checks and fixtures) and v0.3.0.
+It reads top-level `key: value` lines. Multi-line scalars, flow mappings, and anchors are not interpreted. `date` format is not validated. Scope: v0.3.0.
 
 ### LICENSE is checked only at packaging
 
@@ -48,12 +46,6 @@ Fix: check the remote tags (needs network authorization), then either tag or cor
 ### specs/speechact-v2.md is Draft
 
 Not yet accepted via a speech act.
-
-## Tests
-
-### tests/fixtures/ and tests/semantic/ are stubs
-
-No executable tests exist beyond the `tools/` scripts, and the validators themselves are untested. `sa-006`.
 
 ## Docs
 

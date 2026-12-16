@@ -1,0 +1,4 @@
+id: "sa-2026-01-01-001"
+type: 'directive'
+summary: "Quoted values are valid YAML"
+status: "accepted"

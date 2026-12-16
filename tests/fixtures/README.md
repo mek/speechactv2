@@ -1,21 +1,34 @@
 # Test Fixtures
 
-This directory holds fixtures for semantic tests.
+Fixtures for `tools/check-speechacts.sh`, run by `tests/run-tests.sh`.
 
-## Intended Contents
+## Layout
 
-- Valid speech act YAML files for positive test cases
-- Invalid speech act YAML files (missing fields, wrong enums, bad id format) for negative test cases
-- Sample canonical directory structures for docs-freshness tests
+Each case is a directory; the runner passes that directory to the script.
 
-## Current State
+| Path | Contract |
+|------|----------|
+| `valid/<case>/` | The script must exit 0 |
+| `invalid/<case>/` | The script must exit non-zero and print the text in the case's `EXPECT` file |
 
-No fixtures exist yet. Fixtures will be added alongside expanded semantic test coverage in v0.2.0.
+`EXPECT` is not a record, so the script ignores it.
 
-## Fixture Naming
+## Cases
 
-| Pattern | Purpose |
-|---------|---------|
-| `valid-*.yaml` | Speech acts that must pass `check-speechacts.sh` |
-| `invalid-missing-*.yaml` | Speech acts missing a required field |
-| `invalid-bad-*.yaml` | Speech acts with invalid enum or format values |
+| Case | Covers |
+|------|--------|
+| `valid/minimal`, `valid/yml-extension` | Required fields only; `.yml` extension |
+| `valid/all-fields` | Every optional field; a resolvable `supersedes` |
+| `valid/quoted-values` | Single- and double-quoted scalars |
+| `valid/crlf-line-endings` | CRLF line endings (`.gitattributes` keeps the bytes unchanged) |
+| `invalid/missing-field`, `bad-id-format`, `bad-type`, `bad-status` | Required fields and formats |
+| `invalid/short-summary` | Summary under 10 characters |
+| `invalid/id-filename-mismatch` | File name differs from `id` |
+| `invalid/duplicate-id` | Same `id` in two files |
+| `invalid/dangling-supersedes` | `supersedes` names no scanned record |
+| `invalid/unknown-field` | Field outside the record schema |
+| `invalid/no-records` | Directory without any YAML file |
+
+## Adding a Case
+
+Create a directory under `valid/` or `invalid/`. For an invalid case, add an `EXPECT` file holding a distinctive part of the expected message. Run `sh tests/run-tests.sh`.

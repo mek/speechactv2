@@ -18,14 +18,15 @@ Align the governance seed with the `speechact` skill v0.2.0.
 - Five operational acts with direction of fit, Felicity Gate, infelicity classes, and anti-smuggling rule in the canonical authorities
 - Bundled `speechact` skill
 - Handoff and finding-classification requirements
+- Record integrity checks in `check-speechacts.sh` and validator fixtures and tests (`tests/run-tests.sh`)
 
 ## v0.3.0 — Schema Validation
 
-Strengthen the `check-speechacts.sh` tool with schema-based validation of speech act records against `speechact-record.schema.json`.
+Extend `check-speechacts.sh` toward full validation of speech act records against `speechact-record.schema.json`. Enum, id format, summary length, unknown-field, uniqueness, and `supersedes` checks already ship in v0.2.0.
 
 - Use a minimal POSIX-compatible YAML parser or lint approach
-- Validate enum values for `type` and `status`
-- Validate `id` format pattern
+- Validate `date` format and value types
+- Cover any remaining schema keyword with fixtures
 
 ## v0.4.0 — Governance Drift Detection
 

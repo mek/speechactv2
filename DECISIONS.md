@@ -46,3 +46,7 @@ Seed files describe locations by role ("the governance seed directory"), not by 
 
 `AGENTS.md` ("Before Releasing") is the only place that defines the release gate. The seed gate names the two scripts that ship in release packages and allows further repository-defined validation. `check-canonical-sync.sh` is not shipped, because it checks this repository's dogfood copies (D-0006, D-0009), so it is declared in `ARCHITECTURE.md` as this repository's extension. Other documents reference the gate and do not restate its items.
 
+## D-0011: Validator fixtures are directories, and the validator tests are part of this repository's release gate
+
+`tests/run-tests.sh` runs `check-speechacts.sh` against one fixture directory per case: `valid/<case>/` must pass, and `invalid/<case>/` must fail with the message in its `EXPECT` file. `check-speechacts.sh` accepts directories as arguments so a case can be checked alone, and it defaults to this repository's record directories. The runner is part of this repository's release gate beside `check-canonical-sync.sh` (D-0010); it is not shipped, because adopters have no need to test the validator. The suite was checked by mutating the script and confirming every mutant fails a test.
+

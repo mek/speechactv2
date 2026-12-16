@@ -137,7 +137,7 @@ A repository governed by SpeechAct v2 must:
 These invariants must hold at every release boundary:
 
 1. All canonical authority files are present and non-empty.
-2. All speech act records pass schema validation (required fields, valid enum values, correct id format).
+2. All speech act records pass validation: required fields, valid enum values, correct id format, a summary of at least 10 characters, no fields outside the record schema, unique ids, an id that matches the file name, and a `supersedes` that names an existing record.
 3. `CHANGELOG.md` has an entry for the release version.
 4. No two canonical authority files define the same governance concern.
 5. No accepted `directive` targeting the current release scope is unimplemented without a documented deferral.

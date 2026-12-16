@@ -1,0 +1,8 @@
+id: sa-2026-01-02-001
+type: declaration
+summary: Replacement act with every optional field
+status: accepted
+date: 2026-01-02
+author: fixture
+supersedes: sa-2026-01-01-001
+context: Replaces the first act.

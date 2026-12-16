@@ -18,8 +18,7 @@ canonical/governance-seed/   6 authority files + governance/ + metadata/ + promp
 tools/                       4 POSIX sh scripts: freshness, speechacts, sync, package (freshness + speechacts ship in the package)
 specs/                       speechact-v2.md (Draft)
 examples/minimal-repo/       reference implementation with speech acts
-tests/semantic/              semantic test descriptions (tool scripts are the actual tests)
-tests/fixtures/              stub — fixtures planned in sa-006
+tests/                       run-tests.sh + fixtures/{valid,invalid}/<case>/ for check-speechacts.sh; semantic/ describes checks
 meta/                        persistent session memory (this)
 prompts/                     repo-operational prompts (session-closeout)
 dist/                        packaged releases (gitignored)
@@ -44,7 +43,7 @@ Each file exists at both `canonical/governance-seed/<FILE>` and `<FILE>` (root d
 
 - Tags are the only official release boundary
 - Tag format: `vMAJOR.MINOR.PATCH[-label]`
-- Release gate defined once in `AGENTS.md` (2 shipped scripts + CHANGELOG + directives); this repo adds `check-canonical-sync.sh` (D-0010)
+- Release gate defined once in `AGENTS.md` (2 shipped scripts + CHANGELOG + directives); this repo adds `check-canonical-sync.sh` (D-0010) and `tests/run-tests.sh` (D-0011)
 - Package: one wrapped directory with `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE (D-0009)
 - Adopters locate the seed via `GOVERNANCE_ROOT` (default `canonical/governance-seed`)
 - CI enforces on every tag push and branch/MR

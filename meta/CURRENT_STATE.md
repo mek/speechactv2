@@ -13,7 +13,8 @@
 | `canonical/governance-seed/governance/`, `HOW-TO.md`, `metadata/`, `prompts/` | Complete; text is copy-safe |
 | Root dogfood copies (6 authority files) | Complete, synced |
 | `tools/check-docs-freshness.sh` (reads `GOVERNANCE_ROOT`) | Complete |
-| `tools/check-speechacts.sh` | Works; weak (see Known Issues) |
+| `tools/check-speechacts.sh` — enums, id format, summary length, unknown fields, unique ids, id/filename, `supersedes`; takes directory arguments | Complete |
+| `tests/run-tests.sh` + `tests/fixtures/` (15 cases) | Complete; part of this repo's release gate |
 | `tools/check-canonical-sync.sh` | Complete |
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
 | `examples/minimal-repo/` + 2 records | Present; records describe this repo |
@@ -23,13 +24,12 @@
 
 ## Accepted Commissives
 
-Tracked in `STATUS.md`. `sa-003`, `sa-004`, `sa-005` done. `sa-006`, `-007` open.
+Tracked in `STATUS.md`. `sa-003` to `sa-006` done. `sa-007` open.
 
 ## Not Started / Stub
 
 | Component | Notes |
 |-----------|-------|
-| `tests/fixtures/`, test runner | README stubs only (`sa-006`) |
 | Schema-based record validation | v0.3.0 |
 | Drift detection (`check-drift.sh`) | v0.4.0 |
 
@@ -39,6 +39,7 @@ Tracked in `STATUS.md`. `sa-003`, `sa-004`, `sa-005` done. `sa-006`, `-007` open
 check-docs-freshness: OK
 check-speechacts: OK (10 records)
 check-canonical-sync: OK
+tests/run-tests.sh: 15 passed
 ```
 
 Package build and a simulated adopter install (`GOVERNANCE_ROOT=.governance`) passed in a scratch directory.
