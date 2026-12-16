@@ -1,0 +1,8 @@
+id: vr-2026-01-01-001
+date: 2026-01-01
+commit: abc1234
+platform: Example platform
+command: 'sh tools/a.sh # then b'
+result: 3 passed, 0 failed
+outcome: pass
+not_verified: none

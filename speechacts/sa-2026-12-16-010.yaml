@@ -1,0 +1,8 @@
+id: sa-2026-12-16-010
+type: declaration
+summary: Project state is machine-readable in meta/status.yaml and meta/verifications, for this repository only
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: Adapts the proposed status.json into line-based records because repository tools are POSIX sh with no JSON parser (D-0003). The position file is meta/status.yaml, and each verification run is a file in meta/verifications with a required not_verified field. The records are not shipped in the governance seed. tools/check-status.sh joins this repository's release gate (D-0013). Accepted by the principal through approval of the plan on 2026-12-16.

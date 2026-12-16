@@ -1,0 +1,6 @@
+revision: 1
+updated: 2026-01-01
+stage: Example stage
+state: in_progress
+next_action: "Decide: tag or not"
+waiting_on: none

@@ -1,0 +1,8 @@
+id: vr-2026-12-16-001
+date: 2026-12-16
+commit: 574db28+uncommitted
+platform: macOS 27.2.1 arm64 (Darwin 27.2.0), /bin/sh
+command: sh tools/check-docs-freshness.sh && sh tools/check-speechacts.sh && sh tools/check-canonical-sync.sh && sh tools/check-status.sh && sh tests/run-tests.sh
+result: freshness OK; speechacts 14 records valid; canonical sync OK; status OK with 1 record; tests 39 passed and 0 failed
+outcome: pass
+not_verified: GitLab CI pipeline including the workflow rules and the new check-status step; execution under BusyBox or alpine; the session commits are not pushed to the remote

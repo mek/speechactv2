@@ -79,3 +79,12 @@ Status: accepted. Date: 2026-12-16.
 Status: accepted. Date: 2026-12-16.
 
 Acceptance is Principal Authorization (`SPEECHACT.md`), and until now the authorizer appeared only as a sentence in `context`. The `accepted_by` field names the principal and is optional. Requiring it for every `accepted` record would force a backfill of the 2026-06 records, where the accepting principal would have to be assumed. The accepted records of 2026-12-16 were backfilled because their `context` already names the principal. `check-speechacts.sh` rejects an empty `accepted_by`.
+
+## D-0013: Project state is machine-readable as line-based records, for this repository only
+
+Status: accepted. Date: 2026-12-16.
+
+A viewer needs state without parsing prose, so `meta/status.yaml` holds the position (stage, state, next action, what it waits on) and each verification run is a file `meta/verifications/vr-YYYY-MM-DD-NNN.yaml` with the command, the result, and a required `not_verified` field. The records are line-based YAML read by POSIX sh, like speech act records, because a JSON file cannot be validated under D-0003 (no Python, no package installs, `alpine:latest` in CI). Verification records are append-only and the latest is the highest id, so "latest" is derived and cannot drift. Decisions, approvals, and open decisions stay in `DECISIONS.md` and `speechacts/`; an open decision is a `draft` speech act.
+
+`tools/check-status.sh` validates the records and rejects a state of `implemented_awaiting_review` or `approved` unless the latest verification passed. It joins this repository's release gate beside `check-canonical-sync.sh` and `tests/run-tests.sh` (D-0010, D-0011). Neither the records nor the checker is shipped in the release package, and the governance seed is unchanged. Shipping the idea to adopters would need an owning authority (D-0005) and a separate decision.
+

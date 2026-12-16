@@ -2,7 +2,7 @@
 
 ## Phase
 
-`v0.1.0-governance-seed` released state is unverified (see Known Issues). Unreleased work is the v0.2.0 operational speech-act model. See `CHANGELOG.md`.
+See `meta/status.yaml`. No release tag exists (see Known Issues). Unreleased work is the v0.2.0 operational speech-act model; see `CHANGELOG.md`.
 
 ## Implemented
 
@@ -14,7 +14,8 @@
 | Root dogfood copies (6 authority files) | Complete, synced |
 | `tools/check-docs-freshness.sh` (reads `GOVERNANCE_ROOT`) | Complete |
 | `tools/check-speechacts.sh` — enums, id format, summary length, unknown fields, unique ids, id/filename, `supersedes`; takes directory arguments | Complete |
-| `tests/run-tests.sh` + `tests/fixtures/` (17 cases) | Complete; part of this repo's release gate |
+| `tests/run-tests.sh` + `tests/fixtures/` (speechacts and status suites) | Complete; part of this repo's release gate |
+| `tools/check-status.sh`, `meta/status.yaml`, `meta/verifications/` | Complete; part of this repo's release gate (D-0013) |
 | `tools/check-canonical-sync.sh` | Complete |
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
 | `examples/minimal-repo/` + 1 generic record | Complete |
@@ -35,11 +36,4 @@ Tracked in `STATUS.md`. `sa-003` to `sa-007` and `sa-009` done. None open.
 
 ## Validation State
 
-```text
-check-docs-freshness: OK
-check-speechacts: OK (13 records)
-check-canonical-sync: OK
-tests/run-tests.sh: 17 passed
-```
-
-Package build and a simulated adopter install (`GOVERNANCE_ROOT=.governance`) passed in a scratch directory.
+See the latest record in `meta/verifications/`. Counts are not restated here.

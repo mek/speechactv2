@@ -1,0 +1,6 @@
+revision: 1
+updated: 2026-01-01
+stage: Example stage
+state: implemented_awaiting_review
+next_action: Do the next thing
+waiting_on: none

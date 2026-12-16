@@ -19,7 +19,7 @@ The repository has two roles:
 | `examples/` | Reference implementations showing correct usage |
 | `tests/` | Semantic validation tests and test fixtures |
 | `prompts/` | Repo-operational prompt templates (not distributed with the governance seed); `prompts/archive/` holds completed historical prompts |
-| `meta/` | Persistent session memory: architecture summary, current state, known issues, next steps |
+| `meta/` | Persistent session memory: architecture summary, current state, known issues, next steps; plus machine-readable state (`status.yaml`, `verifications/`) |
 
 Root documents (`README.md`, `ARCHITECTURE.md`, `DECISIONS.md`, etc.) govern this repository specifically and are not distributed as part of the governance seed.
 
@@ -62,7 +62,8 @@ See `canonical/governance-seed/prompts/README.md` for the full conceptual model 
 - `canonical/governance-seed/` must always pass `check-docs-freshness.sh`.
 - The governance seed must ship the bundled skill, and the skill must contain no repository-specific references.
 - All speech act records must pass `check-speechacts.sh`.
+- `meta/status.yaml` and `meta/verifications/` must pass `check-status.sh`. They are repository state, not part of the governance seed.
 - No canonical authority file may redefine a concern owned by another canonical authority file.
 - Tags must correspond to a `CHANGELOG.md` entry.
-- The release gate for this repository is the seed's gate (`AGENTS.md`, "Before Releasing") plus `check-canonical-sync.sh` (D-0006) and `tests/run-tests.sh` (D-0011). CI and `package-release.sh` run all of them.
+- The release gate for this repository is the seed's gate (`AGENTS.md`, "Before Releasing") plus `check-canonical-sync.sh` (D-0006) `tests/run-tests.sh` (D-0011), and `tools/check-status.sh` (D-0013). CI and `package-release.sh` run all of them.
 - Files in `canonical/governance-seed/` describe locations by role, never by this repository's paths or name.

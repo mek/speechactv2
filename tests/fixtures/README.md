@@ -1,6 +1,6 @@
 # Test Fixtures
 
-Fixtures for `tools/check-speechacts.sh`, run by `tests/run-tests.sh`.
+Fixtures for `tools/check-speechacts.sh` (here) and `tools/check-status.sh` (under `status/`), run by `tests/run-tests.sh`.
 
 ## Layout
 
@@ -31,6 +31,19 @@ Each case is a directory; the runner passes that directory to the script.
 | `invalid/empty-accepted-by` | `accepted_by` present but empty |
 | `invalid/no-records` | Directory without any YAML file |
 
+## Status Cases
+
+`status/valid/<case>/` and `status/invalid/<case>/` use the same rules. Each case is a directory holding `status.yaml` and a `verifications/` folder.
+
+| Case | Covers |
+|------|--------|
+| `valid/minimal`, `valid/multi-record` | One record; several records where the highest id decides the latest |
+| `valid/quoted-values` | Quoted values containing `: ` and ` #` |
+| `valid/failing-run-while-in-progress`, `valid/partial-with-gaps` | A failing or partial run is allowed while `state` is `in_progress` |
+| `invalid/missing-status-key`, `bad-state`, `bad-revision`, `bad-status-date`, `unsafe-colon`, `missing-status-file` | `status.yaml` rules |
+| `invalid/no-records`, `missing-not-verified`, `empty-command`, `bad-outcome`, `bad-record-date`, `bad-id-format`, `id-filename-mismatch`, `duplicate-id`, `unknown-record-key` | Verification record rules |
+| `invalid/state-needs-passing-run`, `state-needs-pass-not-partial` | `implemented_awaiting_review` or `approved` needs a passing latest run |
+
 ## Adding a Case
 
-Create a directory under `valid/` or `invalid/`. For an invalid case, add an `EXPECT` file holding a distinctive part of the expected message. Run `sh tests/run-tests.sh`.
+Create a directory under `valid/` or `invalid/`. For an invalid case, add an `EXPECT` file holding a distinctive part of the expected message. Run `sh tests/run-tests.sh`. For a status case, the same rule applies under `status/`.

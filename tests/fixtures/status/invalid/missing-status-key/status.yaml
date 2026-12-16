@@ -1,0 +1,5 @@
+revision: 1
+updated: 2026-01-01
+stage: Example stage
+state: in_progress
+waiting_on: none

@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **v0.1.0-governance-seed**
+Current position: `meta/status.yaml`. Latest verification: the highest id in `meta/verifications/`. Neither is restated here.
 
 ## Deliverable Completion
 
@@ -20,13 +20,14 @@ Current phase: **v0.1.0-governance-seed**
 | `tools/check-speechacts.sh` | Complete |
 | `tools/check-canonical-sync.sh` | Complete |
 | `tests/run-tests.sh` and `tests/fixtures/` | Complete |
+| `tools/check-status.sh`, `meta/status.yaml`, `meta/verifications/` | Complete (Unreleased) |
 | `tools/package-release.sh` | Complete |
 | Root-level dogfood copies | Complete |
 | `canonical/governance-seed/skills/speechact/` | Complete (verbatim snapshot) |
 | Operational speech-act model in canonical authorities | Complete (Unreleased) |
 | `specs/speechact-v2.md` | Draft (0.2.0) |
 | `examples/minimal-repo/` | Complete |
-| GitLab CI governance stage | Active |
+| GitLab CI governance stage | Present; no pipeline run recorded |
 
 ## Commissives
 
@@ -49,6 +50,7 @@ Run before any release:
 sh tools/check-docs-freshness.sh
 sh tools/check-speechacts.sh
 sh tools/check-canonical-sync.sh
+sh tools/check-status.sh
 sh tests/run-tests.sh
 ```
 

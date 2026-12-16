@@ -10,6 +10,10 @@ It reads top-level `key: value` lines. Multi-line scalars, flow mappings, and an
 
 `check-docs-freshness.sh` no longer checks `LICENSE`; `package-release.sh` does (D-0009). A missing license is caught at release, not on every branch.
 
+### Verification records are hand-written
+
+`check-status.sh` validates their shape, not their truth: it does not check that `commit` exists or that `result` matches a real run. An unobserved run must not be recorded (`meta/README.md`).
+
 ## Skill
 
 ### Bundled skill can drift from its external source

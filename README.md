@@ -30,9 +30,10 @@ The seed also bundles the `speechact` agent skill at `skills/speechact/`. The sk
 | `check-docs-freshness.sh` | Verify required canonical files and the bundled skill are present and a freshness rule exists |
 | `check-speechacts.sh` | Validate speech act records: required fields, enums, id format, summary length, unknown fields, unique ids, id matching the file name, resolvable `supersedes` |
 | `check-canonical-sync.sh` | Verify root-level dogfood files match their canonical counterparts |
+| `check-status.sh` | Validate `meta/status.yaml` and `meta/verifications/` (repository state; not packaged) |
 | `package-release.sh` | Package the governance seed, the two validation scripts, and the license into a wrapped release archive |
 
-The release gate is defined in `AGENTS.md`. This repository adds `check-canonical-sync.sh` to it (see `ARCHITECTURE.md`), so run all three check scripts, and `sh tests/run-tests.sh` (validator fixtures), before tagging a release.
+The release gate is defined in `AGENTS.md`. This repository adds `check-canonical-sync.sh` and `check-status.sh` to it (see `ARCHITECTURE.md`), so run all four check scripts, and `sh tests/run-tests.sh` (validator fixtures), before tagging a release.
 
 ## Dogfood Pattern
 
@@ -49,7 +50,7 @@ Releases are Git tags. No build artifacts are required for governance-seed relea
 
 To create a release:
 
-1. Run validation: `sh tools/check-docs-freshness.sh && sh tools/check-speechacts.sh && sh tools/check-canonical-sync.sh && sh tests/run-tests.sh`
+1. Run validation: `sh tools/check-docs-freshness.sh && sh tools/check-speechacts.sh && sh tools/check-canonical-sync.sh && sh tools/check-status.sh && sh tests/run-tests.sh`
 2. Update `CHANGELOG.md` with the release entry.
 3. Tag the commit: `git tag -a v0.1.0-governance-seed -m "Release v0.1.0-governance-seed"`
 4. Push the tag: `git push origin v0.1.0-governance-seed`
@@ -116,5 +117,5 @@ speechactv2/
     semantic/                       description of the semantic checks
   tools/                            validation and packaging scripts
   prompts/                          repository-operational prompts; archive/ holds completed ones
-  meta/                             persistent session memory
+  meta/                             persistent session memory; status.yaml and verifications/ are machine-readable
 ```

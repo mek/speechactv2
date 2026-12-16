@@ -18,6 +18,7 @@ echo "Running governance validation..."
 sh tools/check-docs-freshness.sh
 sh tools/check-speechacts.sh
 sh tools/check-canonical-sync.sh
+sh tools/check-status.sh
 sh tests/run-tests.sh
 
 # The MIT license notice must accompany every distributed copy

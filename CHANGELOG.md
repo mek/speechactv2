@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Machine-readable project state for this repository: `meta/status.yaml`, one `meta/verifications/vr-*.yaml` per verification run with a required `not_verified` field, `tools/check-status.sh`, and 22 fixtures under `tests/fixtures/status/`. The contract is in `meta/README.md` (D-0013, `sa-2026-12-16-010`).
 - Optional `accepted_by` field on speech act records (schema, checker, `SPEECHACT.md`, spec, fixtures); the accepted records of 2026-12-16 are backfilled (D-0012, `sa-2026-12-16-008`).
 - `DECISIONS.md` entries carry a status and date.
 - `check-speechacts.sh` record integrity checks: minimum summary length, unknown fields, unique ids, id matching the file name, resolvable `supersedes`. It accepts quoted values and CRLF line endings and takes directories as arguments.
@@ -16,6 +17,8 @@
 - MIT License metadata for the repository and governance seed.
 
 ### Changed
+- `STATUS.md`, `meta/CURRENT_STATE.md`, and `meta/SESSION.md` point to `meta/status.yaml` and the latest verification instead of restating position, counts, and CI state; the CI row no longer claims "Active". `prompts/session-closeout.md` updates the new files.
+- `tests/run-tests.sh` runs a second suite for `check-status.sh`; the release gate, CI, and `package-release.sh` include `check-status.sh`.
 - `examples/minimal-repo` holds one generic adoption record and a README that matches it. The two earlier records, which are this repository's own accepted declarations, moved unchanged to `speechacts/` (`sa-2026-12-16-009`).
 - `bootstrap.md` and `bootstrap2.md` moved to `prompts/archive/` as completed historical prompts.
 - README structure tree lists every top-level path and the dogfood copies; `meta/README.md` rewritten for this repository.

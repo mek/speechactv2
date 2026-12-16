@@ -6,6 +6,8 @@ No accepted commissive is open (`sa-003` to `sa-007` and `sa-009` done).
 
 ## Waiting on the principal
 
+The one-line summary is `next_action` and `waiting_on` in `meta/status.yaml`.
+
 - Push: `main` is ahead of `origin/main` by the session commits; nothing is pushed
 
 ## Before a release
