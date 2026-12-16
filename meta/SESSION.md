@@ -6,10 +6,10 @@
 
 ## Last Completed Work
 
-- CI moved to GitHub Actions: `.github/workflows/governance.yml`, D-0015, `sa-012` (draft). Uncommitted.
+- CI moved to GitHub Actions: `.github/workflows/governance.yml`, D-0015, `sa-012` (accepted). The `validate` job passed on push (`vr-003`).
 - Release decision recorded (D-0014, `sa-011` accepted). `main` pushed to `origin`; no tag.
 - Machine-readable state: `meta/status.yaml`, `meta/verifications/`, `tools/check-status.sh`, 22 status fixtures (`sa-010`, D-0013). Uncommitted.
-- `sa-009` done: `examples/minimal-repo` is generic; the two repo-specific records moved to `speechacts/` unchanged (uncommitted).
+- `sa-009` done: `examples/minimal-repo` is generic; the two repo-specific records moved to `speechacts/` unchanged (`574db28`).
 - Decisions applied: optional `accepted_by` on records (`sa-008`, D-0012); status and date on every `DECISIONS.md` entry; `sa-009` recorded as a draft. Remote tags checked: none exist.
 - `sa-007` done: README tree, `meta/README.md`, CI duplicate pipelines, `bootstrap*.md` archived to `prompts/archive/`. Commit `f2d3d81`.
 - `sa-006` done: record integrity checks, fixtures, `tests/run-tests.sh` (D-0011). Commit `36a35e9`.
@@ -20,7 +20,7 @@
 
 ## Current Status
 
-Position: `meta/status.yaml`. Latest verification: `meta/verifications/`. `main` was pushed to `origin` at `16a2164`. The GitHub Actions workflow (D-0015, `sa-2026-12-16-012`) is uncommitted.
+Position: `meta/status.yaml`. Latest verification: `meta/verifications/`. `main` is pushed to `origin`; the GitHub Actions `validate` job has passed (`vr-2026-12-16-003`). No tag exists.
 
 ## Immediate Next Task
 

@@ -1,0 +1,8 @@
+id: vr-2026-12-16-003
+date: 2026-12-16
+commit: 149c3ad
+platform: GitHub Actions runner image ubuntu-26.04 version 20261111.635, gate inside alpine:latest digest sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+command: GitHub Actions run 49888286635 of .github/workflows/governance.yml, job validate, which runs the five gate scripts through docker run on alpine:latest with sh -ec
+result: freshness OK; speechacts 16 records valid; canonical sync OK; status OK with 2 records; tests 39 passed and 0 failed; validate job success
+outcome: pass
+not_verified: the tag-only package job on a GitHub runner (skipped on this branch push); actionlint on the workflow; GitHub secret scanning setting; SAST coverage; the .gitlab-ci.yml file (legacy, will not run)

@@ -49,6 +49,6 @@ Not yet accepted via a speech act.
 
 `check-docs-freshness.sh` passes if the word "freshness" appears anywhere under the seed.
 
-### CI has not run on GitHub
+### Parts of the GitHub CI are untested
 
-`.github/workflows/governance.yml` has been linted with `yamllint` and its gate command was run in `alpine:latest` locally, but no GitHub Actions run exists yet. It was not linted with `actionlint`. The GitLab SAST and secret-detection jobs have no equivalent, and GitHub secret scanning is a repository setting that was not checked. `.gitlab-ci.yml` is legacy and untested.
+The `validate` job passed on a branch push (`vr-2026-12-16-003`). The `package` job runs only on tags and has never run on a GitHub runner; it was exercised locally on macOS only. The workflow was not linted with `actionlint`. The GitLab SAST and secret-detection jobs have no equivalent, and GitHub secret scanning is a repository setting that was not checked. `.gitlab-ci.yml` is legacy and untested.

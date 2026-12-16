@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- GitHub Actions workflow `.github/workflows/governance.yml`: the gate runs in `alpine:latest` on branch and tag pushes, and tags also build and upload the release package. Decision D-0015, draft `sa-2026-12-16-012`.
+- GitHub Actions workflow `.github/workflows/governance.yml`: the gate runs in `alpine:latest` on branch and tag pushes, and tags also build and upload the release package. Decision D-0015 and the accepted `sa-2026-12-16-012`; the `validate` job passed on its first run.
 - Decision D-0014 (release as v0.2.0, v0.1.0 never tagged, spec stays Draft) and the accepted commissive `sa-2026-12-16-011` for the remaining release steps.
 - Machine-readable project state for this repository: `meta/status.yaml`, one `meta/verifications/vr-*.yaml` per verification run with a required `not_verified` field, `tools/check-status.sh`, and 22 fixtures under `tests/fixtures/status/`. The contract is in `meta/README.md` (D-0013, `sa-2026-12-16-010`).
 - Optional `accepted_by` field on speech act records (schema, checker, `SPEECHACT.md`, spec, fixtures); the accepted records of 2026-12-16 are backfilled (D-0012, `sa-2026-12-16-008`).

@@ -27,7 +27,7 @@ Current position: `meta/status.yaml`. Latest verification: the highest id in `me
 | Operational speech-act model in canonical authorities | Complete (Unreleased) |
 | `specs/speechact-v2.md` | Draft (0.2.0) |
 | `examples/minimal-repo/` | Complete |
-| GitHub Actions governance workflow | Present; no run recorded yet |
+| GitHub Actions governance workflow | `validate` job passed on push (`vr-2026-12-16-003`); `package` job has never run |
 | `.gitlab-ci.yml` | Legacy; the repository moved to GitHub and it does not run |
 
 ## Commissives
@@ -42,7 +42,7 @@ Obligations from `commissive` speech acts. The record lifecycle has no fulfilled
 | `sa-2026-12-16-006` | Validator fixtures and record-integrity checks | Done 2026-12-16 (D-0011) |
 | `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Done 2026-12-16 (warning text and filename splitting fixed under `sa-006`; upstream report delivered in the session, see `meta/KNOWN_ISSUES.md`) |
 | `sa-2026-12-16-009` | Generic `examples/minimal-repo` | Done 2026-12-16 (two records moved to `speechacts/`, not deleted) |
-| `sa-2026-12-16-011` | Release v0.2.0 after the CI branch pipeline passes | Open: `main` is pushed; no CI run and no tag yet (D-0014, D-0015) |
+| `sa-2026-12-16-011` | Release v0.2.0 after the CI branch pipeline passes | Open: `main` is pushed and the CI run passed (`vr-2026-12-16-003`); no tag yet (D-0014, D-0015) |
 
 ## Validation
 

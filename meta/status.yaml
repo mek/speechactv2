@@ -2,5 +2,5 @@ revision: 1
 updated: 2026-12-16
 stage: v0.2.0 operational speech-act model (unreleased)
 state: implemented_awaiting_review
-next_action: Commit and push the GitHub Actions workflow, confirm the run passes, then tag v0.2.0 (D-0014, D-0015)
+next_action: Date the v0.2.0 changelog entry, record the release declaration, then tag v0.2.0 (D-0014, D-0015)
 waiting_on: principal authorization to push and to tag
