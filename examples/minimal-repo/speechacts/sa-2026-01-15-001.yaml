@@ -1,0 +1,8 @@
+id: sa-2026-01-15-001
+type: declaration
+summary: Adopt the SpeechAct v2 governance seed
+status: accepted
+date: 2026-01-15
+author: example-maintainer
+accepted_by: example-maintainer
+context: Initial governance adoption for an example repository. Establishes the canonical authority files as the source of truth for agent behavior, speech act semantics, writing standards, context inheritance, semantic quality, and traceability.

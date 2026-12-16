@@ -16,6 +16,7 @@
 - MIT License metadata for the repository and governance seed.
 
 ### Changed
+- `examples/minimal-repo` holds one generic adoption record and a README that matches it. The two earlier records, which are this repository's own accepted declarations, moved unchanged to `speechacts/` (`sa-2026-12-16-009`).
 - `bootstrap.md` and `bootstrap2.md` moved to `prompts/archive/` as completed historical prompts.
 - README structure tree lists every top-level path and the dogfood copies; `meta/README.md` rewritten for this repository.
 - CI creates branch and tag pipelines only, so a branch with an open merge request no longer runs twice.

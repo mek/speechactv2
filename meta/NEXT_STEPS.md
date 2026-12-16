@@ -2,7 +2,7 @@
 
 ## Immediate
 
-`sa-009` (generic `examples/minimal-repo`) is accepted and open. `sa-003` to `sa-007` are done.
+No accepted commissive is open (`sa-003` to `sa-007` and `sa-009` done).
 
 ## Waiting on the principal
 

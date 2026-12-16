@@ -17,14 +17,14 @@
 | `tests/run-tests.sh` + `tests/fixtures/` (17 cases) | Complete; part of this repo's release gate |
 | `tools/check-canonical-sync.sh` | Complete |
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
-| `examples/minimal-repo/` + 2 records | Present; records describe this repo |
+| `examples/minimal-repo/` + 1 generic record | Complete |
 | `.gitlab-ci.yml` (validate + package) | Present; not run this session |
 | Root docs, `meta/`, `prompts/session-closeout.md`, `prompts/archive/`, `.gitignore` (ignores `dist/`) | Complete |
 | `specs/speechact-v2.md` | Draft (0.2.0) |
 
 ## Accepted Commissives
 
-Tracked in `STATUS.md`. `sa-003` to `sa-007` done. `sa-009` accepted, open.
+Tracked in `STATUS.md`. `sa-003` to `sa-007` and `sa-009` done. None open.
 
 ## Not Started / Stub
 
@@ -37,7 +37,7 @@ Tracked in `STATUS.md`. `sa-003` to `sa-007` done. `sa-009` accepted, open.
 
 ```text
 check-docs-freshness: OK
-check-speechacts: OK (12 records)
+check-speechacts: OK (13 records)
 check-canonical-sync: OK
 tests/run-tests.sh: 17 passed
 ```

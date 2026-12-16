@@ -25,12 +25,6 @@ Fix: re-copy when the source changes and note the version in `CHANGELOG.md`.
 - `guardrail.rego` has no rule for DIRECTIVE, EXPRESSIVE, or COMMISSIVE, so they are denied although the policy auto-executes the first two. Its sandbox rule skips the dry-run and rollback checks the policy lists, and its production rule checks only that a signature is non-empty, although the policy requires a cryptographic one.
 - Read only; `opa` is not installed, so the Rego was not executed.
 
-## Records and Examples
-
-### Example records describe this repository
-
-`examples/minimal-repo/speechacts/` holds two `accepted` records about this repo, and its README says one record. They are scanned as real records. Accepted `sa-2026-12-16-009` covers the fix; not yet done.
-
 ## Releases
 
 ### No release tag exists

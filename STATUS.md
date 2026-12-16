@@ -39,7 +39,7 @@ Obligations from `commissive` speech acts. The record lifecycle has no fulfilled
 | `sa-2026-12-16-005` | One release gate referenced everywhere | Done 2026-12-16 (D-0010) |
 | `sa-2026-12-16-006` | Validator fixtures and record-integrity checks | Done 2026-12-16 (D-0011) |
 | `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Done 2026-12-16 (warning text and filename splitting fixed under `sa-006`; upstream report delivered in the session, see `meta/KNOWN_ISSUES.md`) |
-| `sa-2026-12-16-009` | Generic `examples/minimal-repo` | Open (accepted 2026-12-16) |
+| `sa-2026-12-16-009` | Generic `examples/minimal-repo` | Done 2026-12-16 (two records moved to `speechacts/`, not deleted) |
 
 ## Validation
 

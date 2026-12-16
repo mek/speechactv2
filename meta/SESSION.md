@@ -6,6 +6,7 @@
 
 ## Last Completed Work
 
+- `sa-009` done: `examples/minimal-repo` is generic; the two repo-specific records moved to `speechacts/` unchanged (uncommitted).
 - Decisions applied: optional `accepted_by` on records (`sa-008`, D-0012); status and date on every `DECISIONS.md` entry; `sa-009` recorded as a draft. Remote tags checked: none exist.
 - `sa-007` done: README tree, `meta/README.md`, CI duplicate pipelines, `bootstrap*.md` archived to `prompts/archive/`. Commit `6539169`.
 - `sa-006` done: record integrity checks, fixtures, `tests/run-tests.sh` (D-0011). Commit `8691898`.
@@ -16,8 +17,8 @@
 
 ## Current Status
 
-Session commits `90181e8` to `6539169` are local; `origin/main` is at `c435a57`. The `accepted_by` and `DECISIONS.md` changes are uncommitted. Nothing is tagged or pushed. Validation passes: freshness, speechacts (12 records), canonical sync, tests (17). Not run: GitLab CI, BusyBox/alpine.
+Session commits `90181e8` to `e715dd8` are local; `origin/main` is at `c435a57`. The `sa-009` change is uncommitted. Nothing is tagged or pushed. Validation passes: freshness, speechacts (13 records), canonical sync, tests (17). Not run: GitLab CI, BusyBox/alpine.
 
 ## Immediate Next Task
 
-Commit the `accepted_by` and `DECISIONS.md` changes. Then see `meta/NEXT_STEPS.md`: accept or reject `sa-009`, and decide the release version, tag, and push.
+Commit the `sa-009` change. Then see `meta/NEXT_STEPS.md`: decide the release version, tag, and push.
