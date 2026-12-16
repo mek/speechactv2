@@ -9,7 +9,7 @@ else
   DIRS="speechacts examples metadata/records"
 fi
 
-ALLOWED_FIELDS="id type summary status date author supersedes context"
+ALLOWED_FIELDS="id type summary status date author accepted_by supersedes context"
 ID_PATTERN='^sa-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{3}$'
 
 WORK=$(mktemp -d)
@@ -79,6 +79,11 @@ while IFS= read -r f; do
   summary_val=$(field "$f" summary)
   if [ "${#summary_val}" -lt 10 ]; then
     printf '%s\n' "SUMMARY too short in: $f (${#summary_val} characters, minimum 10)"
+    fail=1
+  fi
+
+  if grep -q '^accepted_by:' "$f" && [ -z "$(field "$f" accepted_by)" ]; then
+    printf '%s\n' "EMPTY field 'accepted_by' in: $f"
     fail=1
   fi
 

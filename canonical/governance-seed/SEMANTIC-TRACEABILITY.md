@@ -25,7 +25,7 @@ Each link in the chain records two things separately:
 - **Model Locution**: what an agent proposed or drafted.
 - **Principal Authorization**: who accepted or committed it.
 
-A `draft` speech act is a locution. An `accepted` act, a merged commit, and a tag carry authorization. Never record agent output as authorized without evidence of who authorized it.
+A `draft` speech act is a locution. An `accepted` act, a merged commit, and a tag carry authorization; `accepted_by` names who authorized an accepted act. Never record agent output as authorized without evidence of who authorized it.
 
 ## Speech Acts as Traceability Anchors
 

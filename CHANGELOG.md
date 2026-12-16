@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Optional `accepted_by` field on speech act records (schema, checker, `SPEECHACT.md`, spec, fixtures); the accepted records of 2026-12-16 are backfilled (D-0012, `sa-2026-12-16-008`).
+- `DECISIONS.md` entries carry a status and date.
 - `check-speechacts.sh` record integrity checks: minimum summary length, unknown fields, unique ids, id matching the file name, resolvable `supersedes`. It accepts quoted values and CRLF line endings and takes directories as arguments.
 - `tests/run-tests.sh` and fixtures under `tests/fixtures/` (D-0011); `.gitattributes` keeps the CRLF fixture unchanged.
 - Bundled `speechact` skill (v0.2.0) at `canonical/governance-seed/skills/speechact/`, including optional policy-as-code assets.

@@ -1,0 +1,5 @@
+id: sa-2026-01-01-001
+type: declaration
+summary: Accepted record with an empty accepted_by
+status: accepted
+accepted_by:

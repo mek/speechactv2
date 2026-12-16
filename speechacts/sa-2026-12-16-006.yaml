@@ -4,4 +4,5 @@ summary: Add validator fixtures and enforce record integrity in check-speechacts
 status: accepted
 date: 2026-12-16
 author: claude
+accepted_by: mkovach
 context: Audit findings 4 and 7. Add valid and invalid fixtures under tests/fixtures and a test runner. Cover duplicate ids, id and filename mismatch, summary under 10 characters, dangling supersedes, unknown fields, quoted values, and CRLF line endings. Bring the integrity checks into the schema-validation roadmap milestone and correct the spec and tests README claims until then. Accepted by the principal on 2026-12-16.

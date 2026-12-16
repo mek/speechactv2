@@ -1,30 +1,46 @@
 # Decisions
 
+Each entry states its status (`proposed` or `accepted`) and date. Dates for D-0001 to D-0006 are the dates of the commits that introduced them.
+
 ## D-0001: SpeechAct v2 is spec-first
+
+Status: accepted. Date: 2026-06-26.
 
 The governance framework is defined through specifications and canonical documents before any tooling is built. Implementation must conform to the spec, not drive it.
 
 ## D-0002: Tags are the only official release boundary
 
+Status: accepted. Date: 2026-06-26.
+
 GitLab releases and CI artifacts may be added later, but the Git tag is the authoritative record of a release. This keeps the release process portable across hosting platforms and independent of CI availability.
 
 ## D-0003: Shell scripts over heavy tooling
+
+Status: accepted. Date: 2026-06-26.
 
 Validation tools are POSIX sh scripts with no external dependencies. This ensures the tools run in any environment that can execute shell (including minimal CI images like `alpine:latest`) without a package install step.
 
 ## D-0004: Canonical files must be copy-safe
 
+Status: accepted. Date: 2026-06-26.
+
 Files in `canonical/governance-seed/` must contain no references to this repository's name, URL, or structure. They are designed to be copied verbatim into any repository and remain correct.
 
 ## D-0005: Each concern has exactly one canonical authority
+
+Status: accepted. Date: 2026-06-26.
 
 Each governance concern (agent behavior, speech act semantics, writing standards, etc.) is owned by exactly one file. Other documents reference canonical authorities; they do not redefine concerns. This prevents governance drift from duplicated, potentially contradictory rules.
 
 ## D-0006: Root-level governance files are synchronized dogfood copies
 
+Status: accepted. Date: 2026-06-26.
+
 The six canonical authority files (`AGENTS.md`, `SPEECHACT.md`, `WRITING.md`, `CONTEXT-MODEL.md`, `QUALITY-SEMANTICS.md`, `SEMANTIC-TRACEABILITY.md`) appear at the repository root as exact copies of their counterparts in `canonical/governance-seed/`. `check-canonical-sync.sh` enforces they remain identical. This demonstrates in-repo adoption of the governance seed while keeping `canonical/` as the single authoritative source.
 
 ## D-0007: Record types are kept and mapped to the five operational acts
+
+Status: accepted. Date: 2026-12-16.
 
 The speechact skill classifies agent operations as Assertive, Directive, Expressive, Commissive, and Declaration, each with a direction of fit. Speech act records keep their existing `type` values (`assertion`, `directive`, `expressive`, `commissive`, `declaration`). Renaming `assertion` would break the schema, `check-speechacts.sh`, and existing records for no semantic gain. `SPEECHACT.md` maps each act to its record type.
 
@@ -32,9 +48,13 @@ The skill treats a Directive as advisory, while an accepted `directive` record i
 
 ## D-0008: The speechact skill is bundled verbatim in the seed and is not an authority
 
+Status: accepted. Date: 2026-12-16.
+
 The skill lives at `canonical/governance-seed/skills/speechact/` and ships with each release. Its source of truth is external; the bundled copy is a verbatim snapshot and is refreshed by copying, not edited in place. The skill is an execution aid. It does not own a governance concern, and where it differs from a canonical authority file, the canonical file governs (`AGENTS.md`). Because the source is external, no automated check can detect drift between the two copies; `check-docs-freshness.sh` verifies only that the bundle is present.
 
 ## D-0009: Release packages are wrapped, ship validation scripts beside the seed, and locate the seed by `GOVERNANCE_ROOT`
+
+Status: accepted. Date: 2026-12-16.
 
 A release package has one top-level directory named for the release. It holds `governance-seed/` (the files adopters copy), `tools/` (only `check-docs-freshness.sh` and `check-speechacts.sh`), and the repository's `README.md`, `CHANGELOG.md`, and `LICENSE`. Adopters copy `governance-seed/` and nothing else, so the package's top-level files cannot overwrite their own. The MIT license notice ships with every package, and `package-release.sh` refuses to build without it.
 
@@ -44,9 +64,18 @@ Seed files describe locations by role ("the governance seed directory"), not by 
 
 ## D-0010: The release gate is defined once in `AGENTS.md`; repository-specific checks extend it
 
+Status: accepted. Date: 2026-12-16.
+
 `AGENTS.md` ("Before Releasing") is the only place that defines the release gate. The seed gate names the two scripts that ship in release packages and allows further repository-defined validation. `check-canonical-sync.sh` is not shipped, because it checks this repository's dogfood copies (D-0006, D-0009), so it is declared in `ARCHITECTURE.md` as this repository's extension. Other documents reference the gate and do not restate its items.
 
 ## D-0011: Validator fixtures are directories, and the validator tests are part of this repository's release gate
 
+Status: accepted. Date: 2026-12-16.
+
 `tests/run-tests.sh` runs `check-speechacts.sh` against one fixture directory per case: `valid/<case>/` must pass, and `invalid/<case>/` must fail with the message in its `EXPECT` file. `check-speechacts.sh` accepts directories as arguments so a case can be checked alone, and it defaults to this repository's record directories. The runner is part of this repository's release gate beside `check-canonical-sync.sh` (D-0010); it is not shipped, because adopters have no need to test the validator. The suite was checked by mutating the script and confirming every mutant fails a test.
 
+## D-0012: Speech act records carry an optional `accepted_by` field
+
+Status: accepted. Date: 2026-12-16.
+
+Acceptance is Principal Authorization (`SPEECHACT.md`), and until now the authorizer appeared only as a sentence in `context`. The `accepted_by` field names the principal and is optional. Requiring it for every `accepted` record would force a backfill of the 2026-06 records, where the accepting principal would have to be assumed. The accepted records of 2026-12-16 were backfilled because their `context` already names the principal. `check-speechacts.sh` rejects an empty `accepted_by`.

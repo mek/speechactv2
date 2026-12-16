@@ -14,7 +14,7 @@
 | Root dogfood copies (6 authority files) | Complete, synced |
 | `tools/check-docs-freshness.sh` (reads `GOVERNANCE_ROOT`) | Complete |
 | `tools/check-speechacts.sh` — enums, id format, summary length, unknown fields, unique ids, id/filename, `supersedes`; takes directory arguments | Complete |
-| `tests/run-tests.sh` + `tests/fixtures/` (15 cases) | Complete; part of this repo's release gate |
+| `tests/run-tests.sh` + `tests/fixtures/` (17 cases) | Complete; part of this repo's release gate |
 | `tools/check-canonical-sync.sh` | Complete |
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
 | `examples/minimal-repo/` + 2 records | Present; records describe this repo |
@@ -24,7 +24,7 @@
 
 ## Accepted Commissives
 
-Tracked in `STATUS.md`. `sa-003` to `sa-007` done. None open.
+Tracked in `STATUS.md`. `sa-003` to `sa-007` done. `sa-009` accepted, open.
 
 ## Not Started / Stub
 
@@ -37,9 +37,9 @@ Tracked in `STATUS.md`. `sa-003` to `sa-007` done. None open.
 
 ```text
 check-docs-freshness: OK
-check-speechacts: OK (10 records)
+check-speechacts: OK (12 records)
 check-canonical-sync: OK
-tests/run-tests.sh: 15 passed
+tests/run-tests.sh: 17 passed
 ```
 
 Package build and a simulated adopter install (`GOVERNANCE_ROOT=.governance`) passed in a scratch directory.

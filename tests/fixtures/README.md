@@ -18,7 +18,8 @@ Each case is a directory; the runner passes that directory to the script.
 | Case | Covers |
 |------|--------|
 | `valid/minimal`, `valid/yml-extension` | Required fields only; `.yml` extension |
-| `valid/all-fields` | Every optional field; a resolvable `supersedes` |
+| `valid/all-fields` | Every optional field except `accepted_by`; a resolvable `supersedes` |
+| `valid/accepted-by` | The `accepted_by` field |
 | `valid/quoted-values` | Single- and double-quoted scalars |
 | `valid/crlf-line-endings` | CRLF line endings (`.gitattributes` keeps the bytes unchanged) |
 | `invalid/missing-field`, `bad-id-format`, `bad-type`, `bad-status` | Required fields and formats |
@@ -27,6 +28,7 @@ Each case is a directory; the runner passes that directory to the script.
 | `invalid/duplicate-id` | Same `id` in two files |
 | `invalid/dangling-supersedes` | `supersedes` names no scanned record |
 | `invalid/unknown-field` | Field outside the record schema |
+| `invalid/empty-accepted-by` | `accepted_by` present but empty |
 | `invalid/no-records` | Directory without any YAML file |
 
 ## Adding a Case

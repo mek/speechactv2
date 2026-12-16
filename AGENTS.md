@@ -42,7 +42,7 @@ If the `speechact` skill is installed, follow it for mode-specific procedure. Wh
 - Use `type: directive` when issuing an instruction for future work.
 - Use `type: commissive` when committing to work not yet done.
 - Significant = anything that would surprise a future agent reading the repository.
-- Record an agent-authored act as `draft` unless the principal has authorized acceptance in the current task.
+- Record an agent-authored act as `draft` unless the principal has authorized acceptance in the current task; when it is accepted, set `accepted_by` to the principal who authorized it.
 - End material work with a handoff as defined in `SEMANTIC-TRACEABILITY.md`.
 
 ## Documentation Freshness

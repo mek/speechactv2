@@ -1,0 +1,8 @@
+id: sa-2026-12-16-008
+type: declaration
+summary: Records carry an optional accepted_by field naming the accepting principal
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: Closes audit finding 6. SPEECHACT.md defines acceptance as Principal Authorization, and accepted_by makes the authorizer visible in the record instead of a sentence in context. The field is optional, the accepted records of 2026-12-16 are backfilled, and older records are unchanged (D-0012). Accepted by the principal's decision on 2026-12-16.

@@ -2,18 +2,15 @@
 
 ## Immediate
 
-No accepted commissive is open (`sa-003` to `sa-007` done).
+`sa-009` (generic `examples/minimal-repo`) is accepted and open. `sa-003` to `sa-007` are done.
 
 ## Waiting on the principal
 
-- Add an `accepted_by` field to the record schema? (acceptance evidence is currently a `context` sentence)
-- Check remote tags with `git ls-remote --tags origin`? (network)
-- Add status and date to `DECISIONS.md` entries?
-- Make `examples/minimal-repo` records generic? (not covered by an accepted commissive)
+- Push: `main` is ahead of `origin/main` by the session commits; nothing is pushed
 
 ## Before a release
 
-- Settle the release version and tag (nothing is tagged locally)
+- Settle the release version and tag. No tag exists locally or on the remote, yet `CHANGELOG.md` has a dated `v0.1.0-governance-seed` entry. Either tag a validated commit or correct the changelog.
 - Promote `specs/speechact-v2.md` from Draft to Accepted via a speech act
 
 ## Roadmap

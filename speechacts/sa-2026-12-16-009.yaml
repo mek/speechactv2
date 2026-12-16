@@ -1,0 +1,8 @@
+id: sa-2026-12-16-009
+type: commissive
+summary: Make examples/minimal-repo a generic adopter example
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: Audit finding 8. Replace the two records that describe this repository with one generic adoption declaration, and correct the example README, which says one record. Accepted by the principal on 2026-12-16.

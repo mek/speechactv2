@@ -27,21 +27,17 @@ Fix: re-copy when the source changes and note the version in `CHANGELOG.md`.
 
 ## Records and Examples
 
-### Acceptance has no structured evidence
-
-The schema has only `author`. Who accepted a record, and when, is a sentence in `context`. Needs a principal decision.
-
 ### Example records describe this repository
 
-`examples/minimal-repo/speechacts/` holds two `accepted` records about this repo, and its README says one record. They are scanned as real records. No accepted commissive covers this; needs a decision.
+`examples/minimal-repo/speechacts/` holds two `accepted` records about this repo, and its README says one record. They are scanned as real records. Accepted `sa-2026-12-16-009` covers the fix; not yet done.
 
 ## Releases
 
-### Release state is unverified
+### No release tag exists
 
-`CHANGELOG.md` has a dated entry for `v0.1.0-governance-seed`, but `git tag -l` is empty locally. The remote was not checked.
+`git tag -l` is empty and `git ls-remote --tags origin` returned nothing (checked 2026-12-16), but `CHANGELOG.md` has a dated `[v0.1.0-governance-seed]` entry. The remote `main` was at `c435a57`; later commits are local only.
 
-Fix: check the remote tags (needs network authorization), then either tag or correct the changelog.
+Fix: tag a validated commit, or correct the changelog. Needs a decision.
 
 ## Spec
 

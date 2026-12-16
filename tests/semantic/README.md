@@ -9,7 +9,7 @@ Semantic tests are implemented as shell scripts in `tools/`:
 | Script | What It Checks |
 |--------|---------------|
 | `tools/check-docs-freshness.sh` | Required canonical files are present |
-| `tools/check-speechacts.sh` | Records have required fields, valid enums and id format, a summary of at least 10 characters, no unknown fields, unique ids, an id matching the file name, and a `supersedes` that resolves |
+| `tools/check-speechacts.sh` | Records have required fields, valid enums and id format, a summary of at least 10 characters, no unknown fields, unique ids, an id matching the file name, and a `supersedes` that resolves, and a non-empty `accepted_by` when present |
 | `tools/check-canonical-sync.sh` | Root dogfood copies match their canonical files |
 
 `tests/run-tests.sh` tests `check-speechacts.sh` against the fixtures in `tests/fixtures/`.

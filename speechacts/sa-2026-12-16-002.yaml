@@ -4,4 +4,5 @@ summary: Bundle the speechact skill in the governance seed as a non-authoritativ
 status: accepted
 date: 2026-12-16
 author: mkovach
+accepted_by: mkovach
 context: The skill is copied verbatim from its external source into canonical/governance-seed/skills/speechact/ and ships with every release. It is not a canonical authority and defers to the six authority files (D-0008). Accepted by the principal when approving the alignment plan.

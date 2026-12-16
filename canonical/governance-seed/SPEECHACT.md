@@ -36,6 +36,7 @@ Every speech act record must have:
 | `date` | date | ISO 8601 date the act was recorded |
 | `author` | string | Who or what recorded the act |
 | `supersedes` | string | ID of the speech act this replaces |
+| `accepted_by` | string | Principal who authorized acceptance; set when `status` becomes `accepted` |
 | `context` | string | Rationale or additional background |
 
 ## Lifecycle
@@ -48,7 +49,7 @@ accepted → superseded (by a new accepted act)
 
 An act in `draft` status has no binding governance effect. An `accepted` act is binding on agents and contributors. A `superseded` act is no longer binding but must be preserved for traceability.
 
-Acceptance is **Principal Authorization**: a human or body with standing to bind the repository accepts the act. A `draft` record is a **Model Locution**: something an agent proposed or drafted. An agent must not mark its own act `accepted` unless the principal has authorized that in the current task.
+Acceptance is **Principal Authorization**: a human or body with standing to bind the repository accepts the act. A `draft` record is a **Model Locution**: something an agent proposed or drafted. An agent must not mark its own act `accepted` unless the principal has authorized that in the current task. Record the accepting principal in `accepted_by`.
 
 ## Operational Acts
 

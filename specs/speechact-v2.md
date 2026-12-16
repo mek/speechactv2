@@ -105,7 +105,7 @@ Speech act records are YAML files stored in a `speechacts/` directory.
 | `summary` | string | Minimum 10 characters |
 | `status` | string | One of: `draft`, `accepted`, `rejected`, `superseded` |
 
-**Optional fields:** `date` (ISO 8601), `author`, `supersedes` (speech act id), `context`.
+**Optional fields:** `date` (ISO 8601), `author`, `accepted_by` (the principal who authorized acceptance), `supersedes` (speech act id), `context`.
 
 Full JSON Schema: `canonical/governance-seed/metadata/speechact-record.schema.json`.
 
@@ -117,7 +117,7 @@ draft       → rejected    (act was considered and declined)
 accepted    → superseded  (a newer accepted act replaces it)
 ```
 
-Acceptance is Principal Authorization. A `draft` record is a model locution and has no binding effect.
+Acceptance is Principal Authorization, and `accepted_by` names the principal. A `draft` record is a model locution and has no binding effect.
 
 Rejected and superseded acts must be preserved for traceability. Do not delete old speech act files.
 

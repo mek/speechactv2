@@ -4,4 +4,5 @@ summary: Define one release gate and reference it from every document
 status: accepted
 date: 2026-12-16
 author: claude
+accepted_by: mkovach
 context: Audit finding 5. AGENTS.md, release-policy.md, drift-check.md, and prompts/release.md list two validation scripts while the README, CI, and HOW-TO use three, so a release following canonical policy skips the sync check. State the gate once in AGENTS.md and reference it elsewhere. Accepted by the principal on 2026-12-16.
