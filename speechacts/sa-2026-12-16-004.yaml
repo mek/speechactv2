@@ -1,0 +1,7 @@
+id: sa-2026-12-16-004
+type: commissive
+summary: Make the governance seed copy-safe and the release package self-sufficient
+status: accepted
+date: 2026-12-16
+author: claude
+context: Audit findings 2 and 3. Remove repository-specific paths and wording from CONTEXT-MODEL.md, prompts/release.md, SPEECHACT.md example and the spec integration requirement; stop shipping the repository README, CHANGELOG, and LICENSE at the package root; ship only the scripts the seed documents reference. Open decision for the principal: whether tools/ ships inside the seed. Accepted by the principal on 2026-12-16.

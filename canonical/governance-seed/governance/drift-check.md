@@ -18,7 +18,7 @@ sh tools/check-docs-freshness.sh
 sh tools/check-speechacts.sh
 ```
 
-Both must pass with exit code 0.
+Both must pass with exit code 0. Script installation and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
 
 ### 2. Review Accepted Directives
 
@@ -41,6 +41,10 @@ Read all speech acts with `type: declaration` and `status: accepted`. For each:
 
 - Review `ARCHITECTURE.md` constraints.
 - Confirm no recent change violates a constraint without a corresponding decision record.
+
+### 6. Classify Findings
+
+Classify each applicable responsibility as `present`, `partial`, `missing`, `stale`, `conflicting`, `unverified`, or `not applicable`. Cite the evidence path, or state what was searched. `missing` means nothing relevant was found in the inspected scope, not that it is absent everywhere. Map discrepancies to the infelicity classes in `SPEECHACT.md` where they apply. A drift check is read-only: reporting a finding does not authorize its repair.
 
 ## Remediation
 

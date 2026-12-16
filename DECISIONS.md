@@ -23,3 +23,22 @@ Each governance concern (agent behavior, speech act semantics, writing standards
 ## D-0006: Root-level governance files are synchronized dogfood copies
 
 The six canonical authority files (`AGENTS.md`, `SPEECHACT.md`, `WRITING.md`, `CONTEXT-MODEL.md`, `QUALITY-SEMANTICS.md`, `SEMANTIC-TRACEABILITY.md`) appear at the repository root as exact copies of their counterparts in `canonical/governance-seed/`. `check-canonical-sync.sh` enforces they remain identical. This demonstrates in-repo adoption of the governance seed while keeping `canonical/` as the single authoritative source.
+
+## D-0007: Record types are kept and mapped to the five operational acts
+
+The speechact skill classifies agent operations as Assertive, Directive, Expressive, Commissive, and Declaration, each with a direction of fit. Speech act records keep their existing `type` values (`assertion`, `directive`, `expressive`, `commissive`, `declaration`). Renaming `assertion` would break the schema, `check-speechacts.sh`, and existing records for no semantic gain. `SPEECHACT.md` maps each act to its record type.
+
+The skill treats a Directive as advisory, while an accepted `directive` record is binding. These agree once acceptance is understood as Principal Authorization: a `draft` record is a model locution, and acceptance is what binds.
+
+## D-0008: The speechact skill is bundled verbatim in the seed and is not an authority
+
+The skill lives at `canonical/governance-seed/skills/speechact/` and ships with each release. Its source of truth is external; the bundled copy is a verbatim snapshot and is refreshed by copying, not edited in place. The skill is an execution aid. It does not own a governance concern, and where it differs from a canonical authority file, the canonical file governs (`AGENTS.md`). Because the source is external, no automated check can detect drift between the two copies; `check-docs-freshness.sh` verifies only that the bundle is present.
+
+## D-0009: Release packages are wrapped, ship validation scripts beside the seed, and locate the seed by `GOVERNANCE_ROOT`
+
+A release package has one top-level directory named for the release. It holds `governance-seed/` (the files adopters copy), `tools/` (only `check-docs-freshness.sh` and `check-speechacts.sh`), and the repository's `README.md`, `CHANGELOG.md`, and `LICENSE`. Adopters copy `governance-seed/` and nothing else, so the package's top-level files cannot overwrite their own. The MIT license notice ships with every package, and `package-release.sh` refuses to build without it.
+
+The scripts stay outside the seed so the seed keeps no repository-layout assumptions and no dogfood sync rule beyond D-0006. `check-docs-freshness.sh` reads the seed location from `GOVERNANCE_ROOT`, defaulting to this repository's `canonical/governance-seed`. The `LICENSE` presence check moved from `check-docs-freshness.sh` to `package-release.sh`, because an adopter's license is the adopter's decision.
+
+Seed files describe locations by role ("the governance seed directory"), not by this repository's paths (D-0004).
+

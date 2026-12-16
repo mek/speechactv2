@@ -3,7 +3,25 @@
 ## Unreleased
 
 ### Added
+- Bundled `speechact` skill (v0.2.0) at `canonical/governance-seed/skills/speechact/`, including optional policy-as-code assets.
+- `SPEECHACT.md`: Operational Acts section covering direction of fit, the Felicity Gate, infelicity classes, and the anti-smuggling rule.
+- `AGENTS.md`: Authority and Precedence and Felicity Gate sections.
+- `SEMANTIC-TRACEABILITY.md`: Locution and Authorization and Handoff sections.
+- `check-docs-freshness.sh` verifies the bundled skill is present.
+- Speech acts `sa-2026-12-16-001` and `sa-2026-12-16-002`; decisions D-0007 and D-0008.
 - MIT License metadata for the repository and governance seed.
+
+### Changed
+- Release package layout: one wrapped directory holding `governance-seed/`, `tools/` (two validation scripts), and `README.md`, `CHANGELOG.md`, `LICENSE`. The archive directory no longer carries a `tmp-` prefix (D-0009).
+- `check-docs-freshness.sh` reads the seed location from `GOVERNANCE_ROOT`; the `LICENSE` check moved to `package-release.sh`.
+- Seed files no longer name this repository's paths or wording (`CONTEXT-MODEL.md`, `SPEECHACT.md` example, `prompts/release.md`, `prompts/README.md`); `HOW-TO.md` and the spec describe the package layout.
+- `SPEECHACT.md` lifecycle: `accepted` is Principal Authorization; `draft` is a model locution.
+- `QUALITY-SEMANTICS.md`: felicity and evidence checks and related defects.
+- `CONTEXT-MODEL.md`: trust boundary for repository content and command output.
+- `governance/drift-check.md`: finding classification.
+- `HOW-TO.md`: skill installation and update steps.
+- `specs/speechact-v2.md` moves to 0.2.0 (Draft) with an Operational Acts section.
+- Roadmap renumbered: schema validation is v0.3.0 and drift detection is v0.4.0.
 
 ## [v0.1.0-governance-seed] — 2026-06-26
 

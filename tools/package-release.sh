@@ -10,7 +10,8 @@ fi
 OUTDIR="dist"
 PACKAGE="speechactv2-governance-seed-${VERSION}"
 TARBALL="${OUTDIR}/${PACKAGE}.tar.gz"
-TMPDIR="${OUTDIR}/tmp-${PACKAGE}"
+STAGE="${OUTDIR}/stage"
+PKGDIR="${STAGE}/${PACKAGE}"
 
 # Run validation before packaging
 echo "Running governance validation..."
@@ -18,19 +19,24 @@ sh tools/check-docs-freshness.sh
 sh tools/check-speechacts.sh
 sh tools/check-canonical-sync.sh
 
-mkdir -p "$TMPDIR"
+# The MIT license notice must accompany every distributed copy
+if [ ! -f LICENSE ]; then
+  echo "MISSING: LICENSE (required in every release package)"
+  exit 1
+fi
 
-# Copy governance seed
-cp -r canonical/governance-seed/. "$TMPDIR/"
+rm -rf "$STAGE"
+mkdir -p "$PKGDIR/tools" "$PKGDIR/governance-seed"
 
-# Include root-level distribution files if present
-for f in README.md CHANGELOG.md LICENSE; do
-  [ -f "$f" ] && cp "$f" "$TMPDIR/$f"
-done
+# Package layout: governance-seed/ is what adopters copy; tools/ and the
+# top-level files stay beside it so they cannot overwrite an adopter's own files.
+cp -r canonical/governance-seed/. "$PKGDIR/governance-seed/"
+cp tools/check-docs-freshness.sh tools/check-speechacts.sh "$PKGDIR/tools/"
+cp README.md CHANGELOG.md LICENSE "$PKGDIR/"
 
 mkdir -p "$OUTDIR"
-COPYFILE_DISABLE=1 tar czf "$TARBALL" -C "$OUTDIR" "tmp-${PACKAGE}"
-rm -rf "$TMPDIR"
+COPYFILE_DISABLE=1 tar czf "$TARBALL" -C "$STAGE" "$PACKAGE"
+rm -rf "$STAGE"
 
 echo "Created: $TARBALL"
 ls -lh "$TARBALL"

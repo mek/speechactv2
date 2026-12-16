@@ -1,0 +1,7 @@
+id: sa-2026-12-16-003
+type: commissive
+summary: Replace the installed pre-0.2.0 speechact skill with the 0.2.0 version
+status: accepted
+date: 2026-12-16
+author: claude
+context: Audit finding 1. The copy in the user-level skills directory lacks the Felicity Gate, infelicity classes, and policy assets, so sessions on that machine run without them. The directory is outside this repository and changing it needs explicit user authorization at the time. Accepted by the principal on 2026-12-16.

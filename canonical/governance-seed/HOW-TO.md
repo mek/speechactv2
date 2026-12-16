@@ -6,7 +6,7 @@ This guide covers installing SpeechAct v2 governance into a repository. Two scen
 
 ## What "Adopting" Means
 
-Adopting the governance seed means copying the contents of `canonical/governance-seed/` into your repository and committing to its conventions:
+Adopting the governance seed means copying the contents of the release package's `governance-seed/` directory into your repository and committing to its conventions:
 
 - Canonical authority files define agent behavior, speech act semantics, writing standards, context model, semantic quality rules, and traceability requirements.
 - Speech acts record meaningful intent and changes.
@@ -28,21 +28,39 @@ cd my-repo
 
 ### 2. Copy the governance seed
 
-From a tagged release of the governance seed, copy the `canonical/governance-seed/` directory into your repository. The recommended placement is directly at the root as `.governance/`, or inline (copying the files directly to root level):
+A release package contains `governance-seed/` (the files to copy), `tools/` (optional validation scripts), and the package's own `README.md`, `CHANGELOG.md`, and `LICENSE`. Copy only `governance-seed/` into your repository; do not copy the package's top-level files over your own. The recommended placement is `.governance/`, or inline (copying the authority files directly to root level):
 
 ```sh
 # Option 1: dedicated subdirectory
-cp -r /path/to/governance-seed/.  .governance/
+cp -r /path/to/package/governance-seed/.  .governance/
 
 # Option 2: inline at root (dogfood pattern — the repo governs itself)
-cp /path/to/governance-seed/AGENTS.md .
-cp /path/to/governance-seed/SPEECHACT.md .
+cp /path/to/package/governance-seed/AGENTS.md .
+cp /path/to/package/governance-seed/SPEECHACT.md .
 # ... repeat for all six authority files
 ```
 
 The six authority files are: `AGENTS.md`, `SPEECHACT.md`, `WRITING.md`, `CONTEXT-MODEL.md`, `QUALITY-SEMANTICS.md`, `SEMANTIC-TRACEABILITY.md`.
 
-### 3. Create the minimum required root documents
+### 3. Install the skill (optional)
+
+The seed bundles the `speechact` agent skill at `skills/speechact/`. To make it available to your agent, copy the directory into your client's skill location, keeping supporting files beside `SKILL.md`:
+
+| Client | Location |
+|--------|----------|
+| Claude Code | `.claude/skills/speechact/` |
+| Codex | `.agents/skills/speechact/` |
+| Mistral Vibe | `.vibe/skills/speechact/` or `.agents/skills/speechact/` |
+| OpenCode | `.opencode/skills/speechact/` |
+
+```sh
+mkdir -p .claude/skills
+cp -r /path/to/package/governance-seed/skills/speechact .claude/skills/speechact
+```
+
+The skill defers to the six authority files. Do not overwrite an existing installation without reviewing the differences.
+
+### 4. Create the minimum required root documents
 
 ```sh
 touch README.md CHANGELOG.md DECISIONS.md
@@ -50,7 +68,7 @@ touch README.md CHANGELOG.md DECISIONS.md
 
 At minimum, `README.md` and `CHANGELOG.md` must exist (required by `check-docs-freshness.sh`).
 
-### 4. Create the speech acts directory and record your first act
+### 5. Create the speech acts directory and record your first act
 
 ```sh
 mkdir -p speechacts
@@ -68,23 +86,25 @@ author: your-name
 context: Initial governance adoption. Establishes canonical authority files as the source of truth for agent behavior, speech act semantics, writing standards, context model, semantic quality, and traceability.
 ```
 
-### 5. Optionally copy the validation tools
+### 6. Optionally copy the validation tools
 
 ```sh
 mkdir -p tools
-cp /path/to/governance-seed-repo/tools/check-docs-freshness.sh tools/
-cp /path/to/governance-seed-repo/tools/check-speechacts.sh tools/
+cp /path/to/package/tools/check-docs-freshness.sh tools/
+cp /path/to/package/tools/check-speechacts.sh tools/
 chmod +x tools/*.sh
 ```
+
+`check-docs-freshness.sh` finds the seed through the `GOVERNANCE_ROOT` environment variable. Set it to the directory that holds the seed files (for example `.governance`, or `.` if you copied the whole seed to the root). `check-speechacts.sh` needs no setting.
 
 Run them to confirm your setup is valid:
 
 ```sh
-sh tools/check-docs-freshness.sh
+GOVERNANCE_ROOT=.governance sh tools/check-docs-freshness.sh
 sh tools/check-speechacts.sh
 ```
 
-### 6. Commit
+### 7. Commit
 
 ```sh
 git add .
@@ -112,10 +132,12 @@ Document your decision in `DECISIONS.md`.
 Place the governance seed files where they will not collide with existing structure. A dedicated subdirectory is safer for existing repositories:
 
 ```sh
-cp -r /path/to/governance-seed/. .governance/
+cp -r /path/to/package/governance-seed/. .governance/
 ```
 
 Alternatively, copy the six authority files to root if there are no conflicts.
+
+To install the bundled skill, copy `skills/speechact/` into your client's skill location (see Scenario A, step 3). If a `speechact` skill is already installed, review the differences before replacing it.
 
 ### 3. Record the adoption decision
 
@@ -141,7 +163,7 @@ Existing documentation does not need to be rewritten immediately. The priority i
 
 ### 5. Add validation tools
 
-Copy `check-docs-freshness.sh` and `check-speechacts.sh` to `tools/` and confirm they pass. Adjust `check-docs-freshness.sh` if your canonical files live in a subdirectory rather than root.
+Copy `check-docs-freshness.sh` and `check-speechacts.sh` from the package's `tools/` to your `tools/`, set `GOVERNANCE_ROOT` to the directory holding the seed (see Scenario A, step 6), and confirm they pass.
 
 ### 6. Commit incrementally
 
@@ -156,7 +178,8 @@ When the governance seed releases a new version:
 1. Review the release changelog for breaking changes to canonical authority files.
 2. Copy updated files from the new release into your repository.
 3. If you use the dogfood pattern (root-level copies), update both the canonical location and the root copies.
-4. Record a speech act noting the governance seed version bump.
+4. If you installed the skill, replace your copy of `skills/speechact/` with the new release after reviewing the differences.
+5. Record a speech act noting the governance seed version bump.
 
 ---
 
@@ -165,5 +188,6 @@ When the governance seed releases a new version:
 - [ ] Six canonical authority files are present
 - [ ] `README.md` and `CHANGELOG.md` exist
 - [ ] At least one speech act records the adoption decision
+- [ ] `skills/speechact/` is installed where your agent client discovers skills (optional)
 - [ ] `check-docs-freshness.sh` passes (if using validation tools)
 - [ ] `check-speechacts.sh` passes (if using validation tools)

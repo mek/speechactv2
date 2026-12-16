@@ -1,6 +1,6 @@
 # Declaration
 
-You are preparing an official SpeechAct v2 release.
+You are preparing an official release of this repository.
 
 # Context
 
@@ -8,12 +8,14 @@ Read the following files before acting:
 
 1. `ARCHITECTURE.md` — understand release model and constraints
 2. `CHANGELOG.md` — understand what is already released
-3. `canonical/governance-seed/governance/release-policy.md` — understand the release process
-4. `canonical/governance-seed/AGENTS.md` — understand your operating rules
+3. `governance/release-policy.md` in the governance seed directory — understand the release process
+4. `AGENTS.md` in the governance seed directory — understand your operating rules
 5. `STATUS.md` — understand current completion state
 6. `speechacts/` — review accepted speech acts relevant to this release
 
 # Release Checklist
+
+The validation scripts and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
 
 Before tagging, verify each item:
 

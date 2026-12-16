@@ -26,6 +26,7 @@ Before tagging:
    sh tools/check-docs-freshness.sh
    sh tools/check-speechacts.sh
    ```
+   Script installation and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
 2. `CHANGELOG.md` has an entry for this version with the release date.
 3. No accepted `directive` speech act targeting this release scope is left unimplemented.
 4. A `declaration` speech act for the release exists (or is recorded at release time).

@@ -13,7 +13,7 @@ The repository has two roles:
 
 | Directory | Responsibility |
 |-----------|---------------|
-| `canonical/governance-seed/` | Authoritative governance files for distribution |
+| `canonical/governance-seed/` | Authoritative governance files for distribution, including the bundled `skills/speechact/` agent skill |
 | `tools/` | Validation and packaging scripts (POSIX sh, no external dependencies) |
 | `specs/` | Formal specification of the SpeechAct v2 model |
 | `examples/` | Reference implementations showing correct usage |
@@ -29,6 +29,10 @@ Each governance concern is owned by exactly one file in `canonical/governance-se
 
 Canonical files must be **copy-safe**: they contain no repository-specific references and function correctly when copied verbatim into any repository.
 
+## Bundled Skill
+
+`canonical/governance-seed/skills/speechact/` is a verbatim snapshot of the `speechact` agent skill, copied from its external source and shipped with every release. It is an execution aid, not a canonical authority: it owns no governance concern and defers to the six authority files (D-0006, D-0008). Update it by re-copying from the source, never by editing it in place.
+
 ## Prompt System
 
 Prompts exist at two locations with intentionally different scopes:
@@ -42,7 +46,7 @@ See `canonical/governance-seed/prompts/README.md` for the full conceptual model 
 
 - Releases are Git tags in the format `vMAJOR.MINOR.PATCH[-label]`.
 - Tags are the only official release boundary.
-- No build artifacts are required for governance-seed releases.
+- No build artifacts are required for governance-seed releases. `package-release.sh` builds an optional archive with one top-level directory containing `governance-seed/`, `tools/`, `README.md`, `CHANGELOG.md`, and `LICENSE` (D-0009).
 - GitLab CI enforces governance validation before tagging is effective (runs on `$CI_COMMIT_TAG`).
 - See `canonical/governance-seed/governance/release-policy.md` for the full release process.
 
@@ -56,6 +60,8 @@ See `canonical/governance-seed/prompts/README.md` for the full conceptual model 
 ## Invariants
 
 - `canonical/governance-seed/` must always pass `check-docs-freshness.sh`.
+- The governance seed must ship the bundled skill, and the skill must contain no repository-specific references.
 - All speech act records must pass `check-speechacts.sh`.
 - No canonical authority file may redefine a concern owned by another canonical authority file.
 - Tags must correspond to a `CHANGELOG.md` entry.
+- Files in `canonical/governance-seed/` describe locations by role, never by this repository's paths or name.

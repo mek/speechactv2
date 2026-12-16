@@ -19,16 +19,18 @@ It provides a reusable governance seed — a set of canonical files that any rep
 
 Other documents must reference these authorities rather than redefine their concerns.
 
+The seed also bundles the `speechact` agent skill at `skills/speechact/`. The skill is an execution aid, not an authority: it applies the operational model (five acts, Felicity Gate, handoff) and defers to the six files above.
+
 ## What is `tools/`?
 
 `tools/` contains validation and packaging scripts that run locally or in CI. Scripts are intentionally lightweight — POSIX sh, no external dependencies.
 
 | Script | Purpose |
 |--------|---------|
-| `check-docs-freshness.sh` | Verify required canonical files are present and a freshness rule exists |
+| `check-docs-freshness.sh` | Verify required canonical files and the bundled skill are present and a freshness rule exists |
 | `check-speechacts.sh` | Validate speech act records have required fields and valid values |
 | `check-canonical-sync.sh` | Verify root-level dogfood files match their canonical counterparts |
-| `package-release.sh` | Package the governance seed for distribution |
+| `package-release.sh` | Package the governance seed, the two validation scripts, and the license into a wrapped release archive |
 
 Run all three check scripts before tagging a release.
 
@@ -60,10 +62,10 @@ See `canonical/governance-seed/HOW-TO.md` for step-by-step instructions covering
 
 The short version:
 
-1. Copy `canonical/governance-seed/` from a tagged release into your repo (as `.governance/` or inline at root).
+1. Copy `governance-seed/` from a release package into your repo (as `.governance/` or inline at root). Release packages hold `governance-seed/`, `tools/`, and the top-level `README.md`, `CHANGELOG.md`, and `LICENSE`; copy only `governance-seed/`.
 2. Record a `declaration` speech act in `speechacts/` capturing the adoption decision.
 3. Reference canonical authority files from your project docs rather than duplicating their content.
-4. Optionally copy `tools/` scripts for local validation.
+4. Optionally copy the package's `tools/` scripts for local validation, and set `GOVERNANCE_ROOT` to the seed location.
 
 See `examples/minimal-repo/` for a minimal reference implementation.
 
@@ -94,6 +96,7 @@ speechactv2/
       drift-check.md                how to detect and correct semantic drift
     metadata/
       speechact-record.schema.json  JSON Schema for speech act records
+    skills/speechact/               bundled agent skill (verbatim snapshot, not an authority)
     HOW-TO.md                       step-by-step adoption guide
     prompts/
       README.md                     prompt system concepts and runbook

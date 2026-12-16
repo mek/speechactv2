@@ -1,0 +1,7 @@
+id: sa-2026-12-16-007
+type: commissive
+summary: Clear low-priority audit findings and report skill-side gaps upstream
+status: accepted
+date: 2026-12-16
+author: claude
+context: Audit findings 10 to 13. Refresh the README structure tree, replace the foreign boilerplate in meta/README.md, avoid duplicate CI pipelines, fix the check-speechacts warning text and filename splitting, and report to the skill source that its policy assets do not agree with each other and that it has no notion of speech act records. Archive or removal of bootstrap.md and bootstrap2.md awaits a principal decision. Accepted by the principal on 2026-12-16.

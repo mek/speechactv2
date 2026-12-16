@@ -1,0 +1,7 @@
+id: sa-2026-12-16-001
+type: declaration
+summary: Adopt the operational speech-act model into the canonical authority files
+status: accepted
+date: 2026-12-16
+author: mkovach
+context: Aligns the governance seed with the speechact skill v0.2.0. SPEECHACT.md now owns the five operational acts with direction of fit, the Felicity Gate, the infelicity classes, and the anti-smuggling rule. AGENTS.md, QUALITY-SEMANTICS.md, SEMANTIC-TRACEABILITY.md, and CONTEXT-MODEL.md reference those definitions. Record types are unchanged and mapped to the acts (D-0007). Accepted by the principal when approving the alignment plan.

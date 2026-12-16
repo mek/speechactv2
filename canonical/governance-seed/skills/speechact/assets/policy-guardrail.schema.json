@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpeechActGovernancePolicy",
+  "version": "0.2.0",
+  "enforcement_defaults": {
+    "unclassified_tool_action": "BLOCK_AND_ESCALATE",
+    "require_cryptographic_principal_signature": true,
+    "audit_trail_format": "speech-act-envelope-v1"
+  },
+  "illocutionary_policies": {
+    "ASSERTIVE": {
+      "direction_of_fit": "WORDS_TO_WORLD",
+      "description": "Read-only queries, state inspection, retrieval, and summarization.",
+      "execution_mode": "AUTO_EXECUTE",
+      "human_approval_required": false,
+      "felicity_checks": [
+        "READ_ONLY_SCOPE_VERIFIED"
+      ],
+      "examples": ["db.select", "git.diff", "prometheus.query", "fs.read"]
+    },
+    "DIRECTIVE": {
+      "direction_of_fit": "WORLD_TO_WORDS",
+      "description": "Prompts, user-facing questions, or non-binding task routing.",
+      "execution_mode": "AUTO_EXECUTE_WITH_LOG",
+      "human_approval_required": false,
+      "felicity_checks": [
+        "TARGET_PRINCIPAL_VALID"
+      ],
+      "examples": ["ui.ask_clarification", "ticket.suggest_assignee"]
+    },
+    "EXPRESSIVE": {
+      "direction_of_fit": "NULL",
+      "description": "Tone framing, acknowledgments, and non-binding status messages.",
+      "execution_mode": "AUTO_EXECUTE_WITH_SANITIZATION",
+      "human_approval_required": false,
+      "felicity_checks": [
+        "NO_IMPLIED_COMMITMENT_OR_LIABILITY"
+      ],
+      "examples": ["slack.post_ephemeral_ack", "ui.status_banner"]
+    },
+    "COMMISSIVE": {
+      "direction_of_fit": "WORLD_TO_WORDS",
+      "description": "Actions that bind an organization or user to future obligations, SLAs, or external communications.",
+      "execution_mode": "HOLD_AS_PROPOSAL",
+      "human_approval_required": true,
+      "felicity_checks": [
+        "HUMAN_SINCERITY_ATTESTATION",
+        "EXTERNAL_RECIPIENT_REVIEW"
+      ],
+      "examples": ["email.send_external", "calendar.book_meeting", "slack.post_public"]
+    },
+    "DECLARATION": {
+      "direction_of_fit": "DOUBLE_WORDS_AND_WORLD",
+      "description": "State-mutating operations that alter infrastructure, production code, finances, or access control.",
+      "execution_mode": "REQUIRE_EXPLICIT_PRINCIPAL_SIGN_OFF",
+      "human_approval_required": true,
+      "felicity_checks": [
+        "INSTITUTIONAL_AUTHORITY_VERIFIED",
+        "DRY_RUN_DIFF_ATTACHED",
+        "ROLLBACK_PLAN_PRESENT"
+      ],
+      "examples": ["terraform.apply", "git.merge", "iam.grant_role", "stripe.refund"]
+    }
+  },
+  "tool_bindings": [
+    {
+      "tool_pattern": "^(get|list|read|search|query)_.*",
+      "speech_act": "ASSERTIVE"
+    },
+    {
+      "tool_pattern": "^(draft|propose|suggest)_.*",
+      "speech_act": "DIRECTIVE"
+    },
+    {
+      "tool_pattern": "^(send|schedule|notify|reply)_.*",
+      "speech_act": "COMMISSIVE"
+    },
+    {
+      "tool_pattern": "^(create|update|delete|deploy|merge|grant|exec)_.*",
+      "speech_act": "DECLARATION",
+      "override_conditions": {
+        "environment": "ephemeral_sandbox",
+        "downgrade_to": "ASSERTIVE"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # SpeechAct v2 Specification
 
 **Status:** Draft  
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 ## Abstract
 
@@ -20,6 +20,12 @@ SpeechAct v2 defines a lightweight semantic governance model for repositories. I
 **Semantic drift** — the state where repository implementation or documentation diverges from declared intent without a corresponding governance record.
 
 **Release boundary** — a Git tag that marks an official, validated state of the repository.
+
+**Direction of fit** — whether words are made to match the world (Words-to-World), the world is made to match words (World-to-Words), both (Double), or neither (Null).
+
+**Felicity** — the degree to which an act satisfies the conditions that make it valid in context, beyond local syntactic correctness.
+
+**Model Locution / Principal Authorization** — what an agent proposed or drafted, versus who accepted or committed it.
 
 ## Speech Act Types
 
@@ -70,6 +76,20 @@ Examples:
 - Capturing the motivation behind an architecture choice
 - Recording concerns about a pending change
 
+## Operational Acts
+
+Agent operations are classified by illocutionary force and direction of fit. Normative definitions live in `canonical/governance-seed/SPEECHACT.md`; this section summarizes them.
+
+| Act | Direction of fit | Record type |
+|-----|------------------|-------------|
+| Assertive | Words-to-World | `assertion` |
+| Directive | World-to-Words (advisory) | `directive` |
+| Expressive | Null | `expressive` |
+| Commissive | World-to-Words (binding) | `commissive` |
+| Declaration | Double | `declaration` |
+
+A Declaration requires the Felicity Gate: Standing, Locution Validity, Blast Radius and Reversibility, and Principal Attestation. Failed acts are classified as Misinvocation, Misexecution, or Abuse. Prose must not imply an action that did not occur (anti-smuggling).
+
 ## Record Format
 
 Speech act records are YAML files stored in a `speechacts/` directory.
@@ -97,17 +117,20 @@ draft       → rejected    (act was considered and declined)
 accepted    → superseded  (a newer accepted act replaces it)
 ```
 
+Acceptance is Principal Authorization. A `draft` record is a model locution and has no binding effect.
+
 Rejected and superseded acts must be preserved for traceability. Do not delete old speech act files.
 
 ## Repository Integration Requirements
 
 A repository governed by SpeechAct v2 must:
 
-1. Include `canonical/governance-seed/` (copied from a tagged release of this repository).
+1. Include the governance seed (the `governance-seed/` directory of a tagged release package) at a stable location in the repository, such as `.governance/` or the repository root.
 2. Maintain a `speechacts/` directory with speech act records for significant events.
 3. Have a `CHANGELOG.md` with an entry for each release.
 4. Have a `DECISIONS.md` with entries for architectural decisions.
 5. Pass `check-docs-freshness.sh` and `check-speechacts.sh` before any official release tag.
+6. Apply the Felicity Gate before any state-mutating agent action.
 
 ## Governance Invariants
 
@@ -118,3 +141,4 @@ These invariants must hold at every release boundary:
 3. `CHANGELOG.md` has an entry for the release version.
 4. No two canonical authority files define the same governance concern.
 5. No accepted `directive` targeting the current release scope is unimplemented without a documented deferral.
+6. No agent-authored speech act is `accepted` without Principal Authorization.
