@@ -1,17 +1,15 @@
 # Next Steps
 
-## Immediate (accepted commissives)
+## Immediate
 
-1. `sa-007` — low-priority audit findings; report skill-side gaps upstream
+No accepted commissive is open (`sa-003` to `sa-007` done).
 
 ## Waiting on the principal
 
 - Add an `accepted_by` field to the record schema? (acceptance evidence is currently a `context` sentence)
-- Make `examples/minimal-repo` records generic?
 - Check remote tags with `git ls-remote --tags origin`? (network)
-- Archive or delete `bootstrap.md` and `bootstrap2.md`?
 - Add status and date to `DECISIONS.md` entries?
-- Whether `meta/README.md` should keep its generic boilerplate
+- Make `examples/minimal-repo` records generic? (not covered by an accepted commissive)
 
 ## Before a release
 

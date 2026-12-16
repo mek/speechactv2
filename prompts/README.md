@@ -18,6 +18,10 @@ This directory contains operational prompts for the speechactv2 repository. Thes
 
 ---
 
+## Archived Prompts
+
+`archive/` holds completed one-shot prompts kept for provenance. They are not to be followed; see `archive/README.md`.
+
 ## Canonical Prompts (also usable here)
 
 These templates live in `canonical/governance-seed/prompts/` and are also used directly in speechactv2:

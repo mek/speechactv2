@@ -14,6 +14,9 @@
 - MIT License metadata for the repository and governance seed.
 
 ### Changed
+- `bootstrap.md` and `bootstrap2.md` moved to `prompts/archive/` as completed historical prompts.
+- README structure tree lists every top-level path and the dogfood copies; `meta/README.md` rewritten for this repository.
+- CI creates branch and tag pipelines only, so a branch with an open merge request no longer runs twice.
 - `package-release.sh`, CI, and this repository's release gate also run `tests/run-tests.sh`.
 - Spec invariant 2, `tests/semantic/README.md`, and the roadmap describe the checks the script performs; v0.3.0 keeps full schema validation only.
 - Release gate defined once in `AGENTS.md`; `release-policy.md`, `drift-check.md`, `prompts/release.md`, the spec, and the README reference it. This repository's extension (`check-canonical-sync.sh`) is declared in `ARCHITECTURE.md` (D-0010).

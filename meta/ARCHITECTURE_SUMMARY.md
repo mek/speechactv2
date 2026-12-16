@@ -20,7 +20,7 @@ specs/                       speechact-v2.md (Draft)
 examples/minimal-repo/       reference implementation with speech acts
 tests/                       run-tests.sh + fixtures/{valid,invalid}/<case>/ for check-speechacts.sh; semantic/ describes checks
 meta/                        persistent session memory (this)
-prompts/                     repo-operational prompts (session-closeout)
+prompts/                     repo-operational prompts (session-closeout); archive/ holds completed bootstrap prompts
 dist/                        packaged releases (gitignored)
 ```
 

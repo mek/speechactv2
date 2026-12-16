@@ -19,12 +19,12 @@
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
 | `examples/minimal-repo/` + 2 records | Present; records describe this repo |
 | `.gitlab-ci.yml` (validate + package) | Present; not run this session |
-| Root docs, `meta/`, `prompts/session-closeout.md`, `.gitignore` (ignores `dist/`) | Complete |
+| Root docs, `meta/`, `prompts/session-closeout.md`, `prompts/archive/`, `.gitignore` (ignores `dist/`) | Complete |
 | `specs/speechact-v2.md` | Draft (0.2.0) |
 
 ## Accepted Commissives
 
-Tracked in `STATUS.md`. `sa-003` to `sa-006` done. `sa-007` open.
+Tracked in `STATUS.md`. `sa-003` to `sa-007` done. None open.
 
 ## Not Started / Stub
 

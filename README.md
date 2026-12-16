@@ -78,11 +78,16 @@ SpeechAct v2 and the governance seed are licensed under the MIT License. See `LI
 ```text
 speechactv2/
   README.md                         this file
+  LICENSE                           MIT license
   CHANGELOG.md                      version history
   ROADMAP.md                        planned milestones
-  STATUS.md                         current phase and completion state
+  STATUS.md                         current phase, completion state, accepted commissives
   DECISIONS.md                      architectural decisions
   ARCHITECTURE.md                   system design and constraints
+  AGENTS.md ... SEMANTIC-TRACEABILITY.md
+                                    synchronized dogfood copies of the six authority files
+  .gitlab-ci.yml                    governance validation and packaging
+  .gitattributes                    keeps the CRLF test fixture unchanged
 
   canonical/governance-seed/        reusable governance files (copy into other repos)
     AGENTS.md                       agent operating rules
@@ -102,9 +107,14 @@ speechactv2/
       README.md                     prompt system concepts and runbook
       release.md                    AI agent prompt template for releases
 
+  speechacts/                       this repository's own speech act records
   specs/speechact-v2.md             formal specification
   examples/minimal-repo/            reference implementation
-  tests/semantic/                   semantic validation tests
-  tests/fixtures/                   test fixtures
+  tests/
+    run-tests.sh                    validator test runner
+    fixtures/                       valid/ and invalid/ cases for check-speechacts.sh
+    semantic/                       description of the semantic checks
   tools/                            validation and packaging scripts
+  prompts/                          repository-operational prompts; archive/ holds completed ones
+  meta/                             persistent session memory
 ```

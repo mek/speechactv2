@@ -18,7 +18,7 @@ The repository has two roles:
 | `specs/` | Formal specification of the SpeechAct v2 model |
 | `examples/` | Reference implementations showing correct usage |
 | `tests/` | Semantic validation tests and test fixtures |
-| `prompts/` | Repo-operational prompt templates (not distributed with the governance seed) |
+| `prompts/` | Repo-operational prompt templates (not distributed with the governance seed); `prompts/archive/` holds completed historical prompts |
 | `meta/` | Persistent session memory: architecture summary, current state, known issues, next steps |
 
 Root documents (`README.md`, `ARCHITECTURE.md`, `DECISIONS.md`, etc.) govern this repository specifically and are not distributed as part of the governance seed.

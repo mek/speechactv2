@@ -38,7 +38,7 @@ Obligations from accepted `commissive` speech acts. The record lifecycle has no 
 | `sa-2026-12-16-004` | Copy-safe seed and self-sufficient release package | Done 2026-12-16 (see `CHANGELOG.md` Unreleased, D-0009) |
 | `sa-2026-12-16-005` | One release gate referenced everywhere | Done 2026-12-16 (D-0010) |
 | `sa-2026-12-16-006` | Validator fixtures and record-integrity checks | Done 2026-12-16 (D-0011) |
-| `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Open (the `check-speechacts.sh` warning text and filename splitting were fixed under `sa-006`) |
+| `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Done 2026-12-16 (warning text and filename splitting fixed under `sa-006`; upstream report delivered in the session, see `meta/KNOWN_ISSUES.md`) |
 
 ## Validation
 

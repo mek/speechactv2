@@ -18,10 +18,12 @@ It reads top-level `key: value` lines. Multi-line scalars, flow mappings, and an
 
 Fix: re-copy when the source changes and note the version in `CHANGELOG.md`.
 
-### Skill-side gaps (report upstream, `sa-007`)
+### Skill-side gaps (reported to the principal; fix belongs in the skill source)
 
 - The skill has no notion of `speechacts/`, `sa-YYYY-MM-DD-NNN` ids, or the draft/accepted lifecycle.
-- `policy-guardrail.schema.json` is a policy instance, not a JSON Schema. `guardrail.rego` denies DIRECTIVE, EXPRESSIVE, and COMMISSIVE by default although the policy auto-executes the first two, and it allows sandbox Declarations without the dry-run and rollback the policy requires. Read only; `opa` was not run.
+- `policy-guardrail.schema.json` is a policy instance, not a JSON Schema.
+- `guardrail.rego` has no rule for DIRECTIVE, EXPRESSIVE, or COMMISSIVE, so they are denied although the policy auto-executes the first two. Its sandbox rule skips the dry-run and rollback checks the policy lists, and its production rule checks only that a signature is non-empty, although the policy requires a cryptographic one.
+- Read only; `opa` is not installed, so the Rego was not executed.
 
 ## Records and Examples
 
@@ -31,7 +33,7 @@ The schema has only `author`. Who accepted a record, and when, is a sentence in 
 
 ### Example records describe this repository
 
-`examples/minimal-repo/speechacts/` holds two `accepted` records about this repo, and its README says one record. They are scanned as real records. `sa-007`.
+`examples/minimal-repo/speechacts/` holds two `accepted` records about this repo, and its README says one record. They are scanned as real records. No accepted commissive covers this; needs a decision.
 
 ## Releases
 
@@ -49,9 +51,10 @@ Not yet accepted via a speech act.
 
 ## Docs
 
-### Stale or foreign material
+### Freshness check is shallow
 
-- `bootstrap.md` and `bootstrap2.md` at the root are completed one-shot prompts, absent from the README tree and the ARCHITECTURE directory table.
-- `meta/README.md` is generic boilerplate (mentions parsers and runtimes).
-- README structure tree omits `meta/`, `prompts/`, `bootstrap*.md`, and `LICENSE`.
-- CI `validate:governance` runs twice on a branch with an open merge request.
+`check-docs-freshness.sh` passes if the word "freshness" appears anywhere under the seed.
+
+### CI changes are untested
+
+`.gitlab-ci.yml` was edited (branch and tag pipelines only, test runner added) but no pipeline was run.

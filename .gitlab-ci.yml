@@ -17,6 +17,16 @@ include:
 variables:
   SECRET_DETECTION_ENABLED: 'true'
 
+# One pipeline per change: branch and tag pipelines only. Merge request
+# pipelines are not created, so a branch with an open merge request does not
+# run twice.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH
+
 validate:governance:
   stage: validate
   image: alpine:latest
@@ -27,7 +37,6 @@ validate:governance:
     - sh tests/run-tests.sh
   rules:
     - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 
 package:governance-seed:
