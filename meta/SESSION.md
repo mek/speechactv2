@@ -2,23 +2,19 @@
 
 ## Branch
 
-`main`
+`main` (local; not pushed)
 
 ## Last Completed Work
 
-- `sa-2026-06-26-002.yaml` — speech act declaring dogfood sync pattern (D-0006)
-- `canonical/governance-seed/HOW-TO.md` — adoption guide for new and existing repositories
-- `prompts/README.md` — repo-specific prompt inventory and runbook
-- `canonical/governance-seed/prompts/README.md` — canonical prompt system concepts and runbook
-- `ARCHITECTURE.md` — added `prompts/` and `meta/` to directory table; added Prompt System subsection
-- `.gitignore` — excludes `dist/`, `.DS_Store`, editor files
-- `meta/KNOWN_ISSUES.md` — resolved two entries (prompts two-level, dist/ not gitignored)
+- Aligned the seed with the `speechact` skill 0.2.0 and bundled the skill (`sa-2026-12-16-001`, `-002`; D-0007, D-0008). Committed as `90181e8`.
+- Audited the repository with the skill; recorded remediation as accepted commissives `sa-2026-12-16-003` to `-007`.
+- `sa-003` done: installed skill replaced (`~/.local/share/speechact`, shared by four client symlinks; backup `~/.local/share/speechact.pre-0.2.0`).
+- `sa-004` done: copy-safe seed, wrapped release package, `GOVERNANCE_ROOT` (D-0009). Committed as `90181e8`.
 
 ## Current Status
 
-All uncommitted. Repository is in a clean, committable state. All three validation scripts pass.
+Working tree clean except this `meta/` update. Nothing tagged or pushed. Validation passes: freshness, speechacts (10 records), canonical sync. Not run: GitLab CI, BusyBox/alpine.
 
 ## Immediate Next Task
 
-1. Commit all changes
-2. Re-tag `v0.1.0-governance-seed` at HEAD (existing tag predates real content)
+`sa-2026-12-16-005`: define one release gate in `AGENTS.md` and reference it from `release-policy.md`, `drift-check.md`, and `prompts/release.md`.

@@ -214,7 +214,7 @@ Then load the relevant implementation prompt.
 Use:
 
 * `prompts/`
-* `skills/`
+* `canonical/governance-seed/skills/`
 
 to constrain implementation behavior.
 
@@ -312,7 +312,7 @@ Prompts define:
 
 ---
 
-## skills/
+## canonical/governance-seed/skills/
 
 Skills define:
 

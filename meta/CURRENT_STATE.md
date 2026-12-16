@@ -2,47 +2,43 @@
 
 ## Phase
 
-`v0.1.0-governance-seed` — governance-seed mode
+`v0.1.0-governance-seed` released state is unverified (see Known Issues). Unreleased work is the v0.2.0 operational speech-act model. See `CHANGELOG.md`.
 
 ## Implemented
 
 | Component | Status |
 |-----------|--------|
-| `canonical/governance-seed/` — 6 authority files | Complete |
-| `canonical/governance-seed/governance/` | Complete |
-| `canonical/governance-seed/HOW-TO.md` | Complete |
-| `canonical/governance-seed/metadata/speechact-record.schema.json` | Complete |
-| `canonical/governance-seed/prompts/release.md` | Complete |
-| `canonical/governance-seed/prompts/README.md` | Complete |
-| Root dogfood copies (6 authority files at repo root) | Complete |
-| `tools/check-docs-freshness.sh` | Complete |
-| `tools/check-speechacts.sh` | Complete |
+| `canonical/governance-seed/` — 6 authority files incl. operational acts, Felicity Gate, infelicity classes | Complete, Unreleased |
+| `canonical/governance-seed/skills/speechact/` — bundled skill 0.2.0 (verbatim) | Complete |
+| `canonical/governance-seed/governance/`, `HOW-TO.md`, `metadata/`, `prompts/` | Complete; text is copy-safe |
+| Root dogfood copies (6 authority files) | Complete, synced |
+| `tools/check-docs-freshness.sh` (reads `GOVERNANCE_ROOT`) | Complete |
+| `tools/check-speechacts.sh` | Works; weak (see Known Issues) |
 | `tools/check-canonical-sync.sh` | Complete |
-| `tools/package-release.sh` | Complete |
-| `examples/minimal-repo/` + 2 speech act records | Complete |
-| `.gitlab-ci.yml` (validate + package stages) | Complete |
-| Root docs (README, ARCHITECTURE, CHANGELOG, ROADMAP, STATUS, DECISIONS) | Complete |
-| `specs/speechact-v2.md` | Draft |
-| `meta/` system | Complete |
-| `prompts/session-closeout.md` | Complete |
-| `prompts/README.md` | Complete |
-| `.gitignore` | Complete |
+| `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
+| `examples/minimal-repo/` + 2 records | Present; records describe this repo |
+| `.gitlab-ci.yml` (validate + package) | Present; not run this session |
+| Root docs, `meta/`, `prompts/session-closeout.md`, `.gitignore` (ignores `dist/`) | Complete |
+| `specs/speechact-v2.md` | Draft (0.2.0) |
+
+## Accepted Commissives
+
+Tracked in `STATUS.md`. `sa-003` and `sa-004` done. `sa-005`, `-006`, `-007` open.
 
 ## Not Started / Stub
 
 | Component | Notes |
 |-----------|-------|
-| `tests/fixtures/` | README stub only |
-| `skills/` | Not yet created |
-| Schema-based YAML validation | v0.2.0 |
-| Drift detection (`check-drift.sh`) | v0.3.0 |
+| `tests/fixtures/`, test runner | README stubs only (`sa-006`) |
+| Schema-based record validation | v0.3.0 |
+| Drift detection (`check-drift.sh`) | v0.4.0 |
 
 ## Validation State
 
-All three check scripts pass clean:
-
 ```text
 check-docs-freshness: OK
-check-speechacts: OK
+check-speechacts: OK (10 records)
 check-canonical-sync: OK
 ```
+
+Package build and a simulated adopter install (`GOVERNANCE_ROOT=.governance`) passed in a scratch directory.

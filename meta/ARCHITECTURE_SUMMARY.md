@@ -14,15 +14,15 @@ Root AGENTS.md etc.         →  synchronized dogfood copies (check-canonical-sy
 ## Directory Map
 
 ```text
-canonical/governance-seed/   6 authority files + governance/ + metadata/ + prompts/
-tools/                       4 POSIX sh scripts: freshness, speechacts, sync, package
+canonical/governance-seed/   6 authority files + governance/ + metadata/ + prompts/ + skills/speechact/ (verbatim, not an authority)
+tools/                       4 POSIX sh scripts: freshness, speechacts, sync, package (freshness + speechacts ship in the package)
 specs/                       speechact-v2.md (Draft)
 examples/minimal-repo/       reference implementation with speech acts
 tests/semantic/              semantic test descriptions (tool scripts are the actual tests)
-tests/fixtures/              stub — test fixtures for v0.2.0
+tests/fixtures/              stub — fixtures planned in sa-006
 meta/                        persistent session memory (this)
 prompts/                     repo-operational prompts (session-closeout)
-dist/                        packaged releases (should be gitignored)
+dist/                        packaged releases (gitignored)
 ```
 
 ## Six Canonical Authorities
@@ -38,11 +38,15 @@ dist/                        packaged releases (should be gitignored)
 
 Each file exists at both `canonical/governance-seed/<FILE>` and `<FILE>` (root dogfood copy).
 
+`SPEECHACT.md` owns the operational acts, Felicity Gate, infelicity classes, and anti-smuggling rule. Record types are unchanged (D-0007).
+
 ## Release Model
 
 - Tags are the only official release boundary
 - Tag format: `vMAJOR.MINOR.PATCH[-label]`
-- Must pass all 3 check scripts before tagging
+- Must pass all 3 check scripts before tagging (canonical docs currently list 2; see `sa-005`)
+- Package: one wrapped directory with `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE (D-0009)
+- Adopters locate the seed via `GOVERNANCE_ROOT` (default `canonical/governance-seed`)
 - CI enforces on every tag push and branch/MR
 
 ## Tooling Constraints
