@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [v0.2.0] — 2026-12-16
 
 ### Added
 - GitHub Actions workflow `.github/workflows/governance.yml`: the gate runs in `alpine:latest` on branch and tag pushes, and tags also build and upload the release package. Decision D-0015 and the accepted `sa-2026-12-16-012`; the `validate` job passed on its first run.

@@ -1,0 +1,8 @@
+id: sa-2026-12-16-013
+type: declaration
+summary: Release v0.2.0 of the governance seed, effective when the tag v0.2.0 is created on the commit that carries this record
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: Fulfils sa-2026-12-16-011 under D-0014 and D-0015. The release gate passed under alpine (vr-2026-12-16-004) and in GitHub Actions on the previous commit (vr-2026-12-16-003). The tag is created only after the branch run on this commit passes. The spec stays Draft. Accepted by the principal on 2026-12-16 by authorizing the release, the tag, and its push.

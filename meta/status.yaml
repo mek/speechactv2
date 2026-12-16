@@ -1,6 +1,6 @@
 revision: 1
 updated: 2026-12-16
-stage: v0.2.0 operational speech-act model (unreleased)
-state: implemented_awaiting_review
-next_action: Date the v0.2.0 changelog entry, record the release declaration, then tag v0.2.0 (D-0014, D-0015)
-waiting_on: principal authorization to push and to tag
+stage: v0.2.0 operational speech-act model (release commit)
+state: approved
+next_action: Tag v0.2.0 on this commit after the CI run passes (D-0014, sa-2026-12-16-013)
+waiting_on: none
