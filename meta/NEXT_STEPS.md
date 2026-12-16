@@ -2,7 +2,7 @@
 
 ## Immediate
 
-No accepted commissive is open (`sa-003` to `sa-007` and `sa-009` done).
+One accepted commissive is open: `sa-2026-12-16-011` (release v0.2.0). `sa-003` to `sa-007` and `sa-009` are done.
 
 ## Waiting on the principal
 
@@ -12,8 +12,8 @@ The one-line summary is `next_action` and `waiting_on` in `meta/status.yaml`.
 
 ## Before a release
 
-- Settle the release version and tag. No tag exists locally or on the remote, yet `CHANGELOG.md` has a dated `v0.1.0-governance-seed` entry. Either tag a validated commit or correct the changelog.
-- Promote `specs/speechact-v2.md` from Draft to Accepted via a speech act
+- Release v0.2.0 (D-0014, `sa-2026-12-16-011`, accepted): push `main`, wait for a passing branch pipeline, date the changelog entry, record the release declaration and a verification record, then tag. Push and tag each need your authorization.
+- Later, not a release blocker: promote `specs/speechact-v2.md` from Draft to Accepted via a speech act
 
 ## Roadmap
 

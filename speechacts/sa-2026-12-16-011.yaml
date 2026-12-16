@@ -1,0 +1,8 @@
+id: sa-2026-12-16-011
+type: commissive
+summary: Release v0.2.0 after the CI branch pipeline passes on the pushed main
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: Implements D-0014. Remaining work before the tag, which needs your explicit authorization for each of push and tag. Push main as a fast-forward and wait for a passing branch pipeline. Change Unreleased in CHANGELOG.md to a dated v0.2.0 entry. Record a release declaration speech act. Append a verification record after the CI run and set meta/status.yaml to approved. Move the roadmap v0.2.0 entry out of in progress. Tag v0.2.0 and push the tag. Accepted by the principal on 2026-12-16.

@@ -35,7 +35,7 @@ Fix: re-copy when the source changes and note the version in `CHANGELOG.md`.
 
 `git tag -l` is empty and `git ls-remote --tags origin` returned nothing (checked 2026-12-16), but `CHANGELOG.md` has a dated `[v0.1.0-governance-seed]` entry. The remote `main` was at `c435a57`; later commits are local only.
 
-Fix: tag a validated commit, or correct the changelog. Needs a decision.
+Decided in D-0014: v0.1.0 is not tagged retroactively; the changelog and roadmap say it was never tagged. The v0.2.0 tag is pending (`sa-2026-12-16-011`).
 
 ## Spec
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-## v0.1.0-governance-seed — 2026-06-26 (current)
+## v0.1.0-governance-seed — 2026-06-26 (never tagged; superseded by v0.2.0)
 
 Establish the canonical governance seed package.
 

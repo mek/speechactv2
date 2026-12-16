@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Decision D-0014 (release as v0.2.0, v0.1.0 never tagged, spec stays Draft) and the accepted commissive `sa-2026-12-16-011` for the remaining release steps.
 - Machine-readable project state for this repository: `meta/status.yaml`, one `meta/verifications/vr-*.yaml` per verification run with a required `not_verified` field, `tools/check-status.sh`, and 22 fixtures under `tests/fixtures/status/`. The contract is in `meta/README.md` (D-0013, `sa-2026-12-16-010`).
 - Optional `accepted_by` field on speech act records (schema, checker, `SPEECHACT.md`, spec, fixtures); the accepted records of 2026-12-16 are backfilled (D-0012, `sa-2026-12-16-008`).
 - `DECISIONS.md` entries carry a status and date.
@@ -17,6 +18,7 @@
 - MIT License metadata for the repository and governance seed.
 
 ### Changed
+- The README release steps use a `<version>` placeholder instead of the `v0.1.0-governance-seed` tag.
 - `STATUS.md`, `meta/CURRENT_STATE.md`, and `meta/SESSION.md` point to `meta/status.yaml` and the latest verification instead of restating position, counts, and CI state; the CI row no longer claims "Active". `prompts/session-closeout.md` updates the new files.
 - `tests/run-tests.sh` runs a second suite for `check-status.sh`; the release gate, CI, and `package-release.sh` include `check-status.sh`.
 - `examples/minimal-repo` holds one generic adoption record and a README that matches it. The two earlier records, which are this repository's own accepted declarations, moved unchanged to `speechacts/` (`sa-2026-12-16-009`).
@@ -38,6 +40,8 @@
 - Roadmap renumbered: schema validation is v0.3.0 and drift detection is v0.4.0.
 
 ## [v0.1.0-governance-seed] — 2026-06-26
+
+Never tagged; superseded by v0.2.0 (D-0014).
 
 ### Added
 - Canonical governance-seed package with six authority files: `AGENTS.md`, `SPEECHACT.md`, `WRITING.md`, `CONTEXT-MODEL.md`, `QUALITY-SEMANTICS.md`, `SEMANTIC-TRACEABILITY.md`

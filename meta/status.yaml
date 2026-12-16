@@ -2,5 +2,5 @@ revision: 1
 updated: 2026-12-16
 stage: v0.2.0 operational speech-act model (unreleased)
 state: implemented_awaiting_review
-next_action: Decide the release version, tag, and push
-waiting_on: principal
+next_action: Push main and confirm the CI branch pipeline passes, then tag v0.2.0 (D-0014)
+waiting_on: principal authorization to push and to tag

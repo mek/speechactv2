@@ -2,7 +2,7 @@
 
 ## Phase
 
-See `meta/status.yaml`. No release tag exists (see Known Issues). Unreleased work is the v0.2.0 operational speech-act model; see `CHANGELOG.md`.
+See `meta/status.yaml`. No release tag exists; v0.2.0 is the next tag (D-0014). Unreleased work is the v0.2.0 operational speech-act model; see `CHANGELOG.md`.
 
 ## Implemented
 

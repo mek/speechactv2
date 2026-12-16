@@ -52,8 +52,8 @@ To create a release:
 
 1. Run validation: `sh tools/check-docs-freshness.sh && sh tools/check-speechacts.sh && sh tools/check-canonical-sync.sh && sh tools/check-status.sh && sh tests/run-tests.sh`
 2. Update `CHANGELOG.md` with the release entry.
-3. Tag the commit: `git tag -a v0.1.0-governance-seed -m "Release v0.1.0-governance-seed"`
-4. Push the tag: `git push origin v0.1.0-governance-seed`
+3. Tag the commit: `git tag -a <version> -m "Release <version>"`
+4. Push the tag: `git push origin <version>`
 
 GitLab CI runs governance validation on every push and tag. See `.gitlab-ci.yml`.
 
