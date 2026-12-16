@@ -10,7 +10,7 @@ The next release scope is v0.3.0, schema validation, chosen by the principal on 
 
 The one-line summary is `next_action` and `waiting_on` in `meta/status.yaml`.
 
-- Review and commit the GitLab removal, the release-policy change, and the spec promotion.
+- Nothing. The GitLab removal, release-policy change, and spec promotion are committed and passed CI (`vr-2026-12-16-006`).
 
 ## Roadmap
 

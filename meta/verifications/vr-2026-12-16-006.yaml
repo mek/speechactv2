@@ -1,0 +1,8 @@
+id: vr-2026-12-16-006
+date: 2026-12-16
+commit: 29b9086
+platform: GitHub Actions runner image ubuntu-26.04 version 20261111.635, gate inside alpine:latest digest sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+command: GitHub Actions branch run 49891957278 of .github/workflows/governance.yml, job validate, on the push of main
+result: freshness OK; speechacts 20 records valid; canonical sync OK; status OK with 5 records; tests 39 passed and 0 failed; validate job success
+outcome: pass
+not_verified: the package job on this commit (skipped on a branch push); the changed release-policy wording inside a built release package from a tag; actionlint on the workflow; GitHub secret scanning setting; SAST coverage
