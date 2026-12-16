@@ -16,7 +16,7 @@ Root AGENTS.md etc.         →  synchronized dogfood copies (check-canonical-sy
 ```text
 canonical/governance-seed/   6 authority files + governance/ + metadata/ + prompts/ + skills/speechact/ (verbatim, not an authority)
 tools/                       5 POSIX sh scripts: freshness, speechacts, sync, status, package (freshness + speechacts ship in the package)
-specs/                       speechact-v2.md (Draft)
+specs/                       speechact-v2.md (Accepted)
 examples/minimal-repo/       reference implementation with speech acts
 tests/                       run-tests.sh + fixtures/{valid,invalid}/<case>/ for check-speechacts.sh; semantic/ describes checks
 meta/                        persistent session memory; status.yaml + verifications/ are machine-readable (D-0013)

@@ -1,0 +1,8 @@
+id: sa-2026-12-16-016
+type: directive
+summary: Make v0.3.0 schema validation the next release scope and plan it before implementing
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: The principal chose v0.3.0 as the next item after v0.2.0 shipped. The roadmap lists a minimal POSIX approach to YAML, date and value type validation, and remaining schema keyword fixtures. D-0003 forbids Python, Node, and package installs in tools. No work has started. Accepted by the principal on 2026-12-16.

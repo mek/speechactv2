@@ -20,9 +20,8 @@ See `meta/status.yaml`. Released as `v0.2.0` (annotated tag on `e74f31a`, 2026-1
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
 | `examples/minimal-repo/` + 1 generic record | Complete |
 | `.github/workflows/governance.yml` (validate in alpine + package on tags) | `validate` and `package` passed on the `v0.2.0` tag run (`vr-2026-12-16-005`; D-0015) |
-| `.gitlab-ci.yml` | Legacy, inactive on GitHub |
 | Root docs, `meta/`, `prompts/session-closeout.md`, `prompts/archive/`, `.gitignore` (ignores `dist/`) | Complete |
-| `specs/speechact-v2.md` | Draft (0.2.0) |
+| `specs/speechact-v2.md` | Accepted (0.2.0) |
 
 ## Accepted Commissives
 

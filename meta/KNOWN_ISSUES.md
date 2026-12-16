@@ -31,15 +31,13 @@ Fix: re-copy when the source changes and note the version in `CHANGELOG.md`.
 
 ## Releases
 
+### The v0.2.0 package carries the old release-policy wording
+
+The tagged v0.2.0 package still says GitLab CI in `governance/release-policy.md`. The fix (D-0016) ships in the next release.
+
 ### The v0.2.0 tag is not signed
 
 The tag is annotated and pushed, but not cryptographically signed. `v0.1.0-governance-seed` was never tagged and is not tagged retroactively (D-0014).
-
-## Spec
-
-### specs/speechact-v2.md is Draft
-
-Not yet accepted via a speech act.
 
 ## Docs
 
@@ -49,4 +47,4 @@ Not yet accepted via a speech act.
 
 ### Parts of the GitHub CI are untested
 
-The `validate` and `package` jobs passed on the `v0.2.0` tag run (`vr-2026-12-16-005`). The workflow was not linted with `actionlint`. The GitLab SAST and secret-detection jobs have no equivalent, and GitHub secret scanning is a repository setting that was not checked. `.gitlab-ci.yml` is legacy and untested.
+The `validate` and `package` jobs passed on the `v0.2.0` tag run (`vr-2026-12-16-005`). The workflow was not linted with `actionlint`. The GitLab SAST and secret-detection jobs have no equivalent, and GitHub secret scanning is a repository setting that was not checked.

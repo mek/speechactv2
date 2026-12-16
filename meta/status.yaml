@@ -1,6 +1,6 @@
 revision: 1
 updated: 2026-12-16
-stage: v0.2.0 released (tag v0.2.0 on e74f31a)
-state: approved
-next_action: Choose the next scope (ROADMAP v0.3.0 or other work)
+stage: v0.2.0 released (tag v0.2.0 on e74f31a); v0.3.0 schema validation is next
+state: implemented_awaiting_review
+next_action: Review and commit the GitLab removal, release-policy change, and spec promotion; then plan v0.3.0
 waiting_on: principal

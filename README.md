@@ -88,7 +88,6 @@ speechactv2/
   AGENTS.md ... SEMANTIC-TRACEABILITY.md
                                     synchronized dogfood copies of the six authority files
   .github/workflows/governance.yml  governance validation and packaging (GitHub Actions)
-  .gitlab-ci.yml                    legacy GitLab CI; does not run on GitHub
   .gitattributes                    keeps the CRLF test fixture unchanged
 
   canonical/governance-seed/        reusable governance files (copy into other repos)

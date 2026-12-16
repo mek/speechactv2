@@ -1,0 +1,8 @@
+id: sa-2026-12-16-014
+type: declaration
+summary: Remove .gitlab-ci.yml and make governance/release-policy.md host-neutral
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: Implements D-0016. The repository is on GitHub and CI runs there (D-0015). The shipped release policy named GitLab CI and a job that no longer exists. Its example tag commands named a tag that was never created. The v0.2.0 package still contains the old wording. Accepted by the principal on 2026-12-16.

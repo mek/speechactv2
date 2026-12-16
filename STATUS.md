@@ -25,10 +25,9 @@ Current position: `meta/status.yaml`. Latest verification: the highest id in `me
 | Root-level dogfood copies | Complete |
 | `canonical/governance-seed/skills/speechact/` | Complete (verbatim snapshot) |
 | Operational speech-act model in canonical authorities | Complete (released in `v0.2.0`) |
-| `specs/speechact-v2.md` | Draft (0.2.0) |
+| `specs/speechact-v2.md` | Accepted (0.2.0) |
 | `examples/minimal-repo/` | Complete |
 | GitHub Actions governance workflow | `validate` and `package` jobs passed on the `v0.2.0` tag run (`vr-2026-12-16-005`) |
-| `.gitlab-ci.yml` | Legacy; the repository moved to GitHub and it does not run |
 
 ## Commissives
 

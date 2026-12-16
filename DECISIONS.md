@@ -106,3 +106,11 @@ The repository moved from GitLab to GitHub, where `.gitlab-ci.yml` does not run.
 
 Not carried over: the GitLab SAST and secret-detection templates have no equivalent in this workflow. Secret scanning on GitHub is a repository setting whose state is not verified. `.gitlab-ci.yml` stays in the tree, inactive, until the principal decides to remove it. The release steps in D-0014 and `sa-2026-12-16-011` apply with "branch pipeline" meaning the GitHub Actions run.
 
+## D-0016: Remove the GitLab CI file and make the release policy host-neutral
+
+Status: accepted. Date: 2026-12-16.
+
+CI runs on GitHub Actions (D-0015), so `.gitlab-ci.yml` is removed. Its SAST and secret-detection jobs are not replaced, as D-0015 already noted.
+
+`canonical/governance-seed/governance/release-policy.md` named GitLab CI and a job called `validate:governance`. It now says the repository's CI should run the release gate on every tag push, and that a tag whose run fails is not an official release. Its example tag commands used `v0.1.0-governance-seed`, which was never tagged (D-0014), so they use `<version>`. The seed ships in the release package, so the change reaches adopters in the next release; the v0.2.0 package still contains the old wording.
+

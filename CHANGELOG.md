@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- `governance/release-policy.md` no longer names GitLab CI or a job: the repository's CI should run the release gate on every tag push, and a tag whose run fails is not an official release. Its example tag commands use `<version>` instead of the never-tagged `v0.1.0-governance-seed` (D-0016).
+- `specs/speechact-v2.md` moves from Draft to Accepted (`sa-2026-12-16-015`); the version stays 0.2.0.
+
+### Removed
+- `.gitlab-ci.yml`. CI runs on GitHub Actions (D-0015, D-0016).
+
 ## [v0.2.0] — 2026-12-16
 
 ### Added

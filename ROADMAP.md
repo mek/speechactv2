@@ -20,7 +20,7 @@ Align the governance seed with the `speechact` skill v0.2.0.
 - Handoff and finding-classification requirements
 - Record integrity checks in `check-speechacts.sh` and validator fixtures and tests (`tests/run-tests.sh`)
 
-## v0.3.0 — Schema Validation
+## v0.3.0 — Schema Validation (next)
 
 Extend `check-speechacts.sh` toward full validation of speech act records against `speechact-record.schema.json`. Enum, id format, summary length, unknown-field, uniqueness, and `supersedes` checks already ship in v0.2.0.
 

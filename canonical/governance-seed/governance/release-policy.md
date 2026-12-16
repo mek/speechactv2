@@ -13,7 +13,7 @@ vMAJOR.MINOR.PATCH
 vMAJOR.MINOR.PATCH-label
 ```
 
-Examples: `v0.1.0-governance-seed`, `v1.0.0`, `v1.2.0-beta`
+Examples: `v0.2.0`, `v1.0.0`, `v1.2.0-beta`
 
 Tags are immutable. If a release has an error, create a new patch tag; do not move or delete the original.
 
@@ -29,13 +29,13 @@ Before tagging:
 ## Creating the Tag
 
 ```sh
-git tag -a v0.1.0-governance-seed -m "Release v0.1.0-governance-seed"
-git push origin v0.1.0-governance-seed
+git tag -a <version> -m "Release <version>"
+git push origin <version>
 ```
 
 ## CI Enforcement
 
-GitLab CI runs governance validation on every tag push via the `validate:governance` job. A tag that fails CI is not considered an official release even if the tag exists.
+The repository's CI should run the release gate (`AGENTS.md`, "Before Releasing") on every tag push. A tag whose CI run fails is not considered an official release even if the tag exists.
 
 ## Consuming Repositories
 

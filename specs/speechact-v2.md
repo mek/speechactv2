@@ -1,6 +1,6 @@
 # SpeechAct v2 Specification
 
-**Status:** Draft  
+**Status:** Accepted  
 **Version:** 0.2.0
 
 ## Abstract

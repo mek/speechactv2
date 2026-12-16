@@ -1,0 +1,8 @@
+id: sa-2026-12-16-015
+type: declaration
+summary: Promote specs/speechact-v2.md version 0.2.0 from Draft to Accepted
+status: accepted
+date: 2026-12-16
+author: claude
+accepted_by: mkovach
+context: D-0014 released v0.2.0 with the spec as Draft and left promotion to a later speech act. The version stays 0.2.0. Accepted by the principal on 2026-12-16.

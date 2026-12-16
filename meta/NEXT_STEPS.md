@@ -4,13 +4,13 @@
 
 No accepted commissive is open. `sa-003` to `sa-007`, `sa-009`, and `sa-011` are done.
 
+The next release scope is v0.3.0, schema validation, chosen by the principal on 2026-12-16 (`sa-2026-12-16-016`). No work has started. It needs a plan first: `ROADMAP.md` lists a POSIX approach to YAML, `date` and value type validation, and remaining schema keyword fixtures, and D-0003 forbids Python, Node, and package installs in tools.
+
 ## Waiting on the principal
 
 The one-line summary is `next_action` and `waiting_on` in `meta/status.yaml`.
 
-- Choose the next scope. The roadmap's next item is v0.3.0.
-- Decide whether to remove the legacy `.gitlab-ci.yml`.
-- Not urgent: promote `specs/speechact-v2.md` from Draft to Accepted via a speech act. Change the shipped `governance/release-policy.md`, which still says GitLab CI.
+- Review and commit the GitLab removal, the release-policy change, and the spec promotion.
 
 ## Roadmap
 
