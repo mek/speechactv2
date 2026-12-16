@@ -129,7 +129,7 @@ A repository governed by SpeechAct v2 must:
 2. Maintain a `speechacts/` directory with speech act records for significant events.
 3. Have a `CHANGELOG.md` with an entry for each release.
 4. Have a `DECISIONS.md` with entries for architectural decisions.
-5. Pass `check-docs-freshness.sh` and `check-speechacts.sh` before any official release tag.
+5. Pass the release gate defined in `AGENTS.md` before any official release tag.
 6. Apply the Felicity Gate before any state-mutating agent action.
 
 ## Governance Invariants

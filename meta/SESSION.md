@@ -11,10 +11,12 @@
 - `sa-003` done: installed skill replaced (`~/.local/share/speechact`, shared by four client symlinks; backup `~/.local/share/speechact.pre-0.2.0`).
 - `sa-004` done: copy-safe seed, wrapped release package, `GOVERNANCE_ROOT` (D-0009). Committed as `90181e8`.
 
+- `sa-005` done: release gate defined once in `AGENTS.md` (D-0010)
+
 ## Current Status
 
 Working tree clean except this `meta/` update. Nothing tagged or pushed. Validation passes: freshness, speechacts (10 records), canonical sync. Not run: GitLab CI, BusyBox/alpine.
 
 ## Immediate Next Task
 
-`sa-2026-12-16-005`: define one release gate in `AGENTS.md` and reference it from `release-policy.md`, `drift-check.md`, and `prompts/release.md`.
+`sa-2026-12-16-006`: validator fixtures, test runner, and record-integrity checks.

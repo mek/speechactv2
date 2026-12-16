@@ -21,16 +21,10 @@ Tags are immutable. If a release has an error, create a new patch tag; do not mo
 
 Before tagging:
 
-1. All governance validation passes:
-   ```sh
-   sh tools/check-docs-freshness.sh
-   sh tools/check-speechacts.sh
-   ```
-   Script installation and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
-2. `CHANGELOG.md` has an entry for this version with the release date.
-3. No accepted `directive` speech act targeting this release scope is left unimplemented.
-4. A `declaration` speech act for the release exists (or is recorded at release time).
-5. `STATUS.md` reflects current completion state.
+1. The release gate in `AGENTS.md` ("Before Releasing") passes. Script installation and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
+2. The `CHANGELOG.md` entry for this version carries the release date.
+3. A `declaration` speech act for the release exists (or is recorded at release time).
+4. `STATUS.md` reflects current completion state.
 
 ## Creating the Tag
 

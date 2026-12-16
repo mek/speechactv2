@@ -12,6 +12,7 @@
 - MIT License metadata for the repository and governance seed.
 
 ### Changed
+- Release gate defined once in `AGENTS.md`; `release-policy.md`, `drift-check.md`, `prompts/release.md`, the spec, and the README reference it. This repository's extension (`check-canonical-sync.sh`) is declared in `ARCHITECTURE.md` (D-0010).
 - Release package layout: one wrapped directory holding `governance-seed/`, `tools/` (two validation scripts), and `README.md`, `CHANGELOG.md`, `LICENSE`. The archive directory no longer carries a `tmp-` prefix (D-0009).
 - `check-docs-freshness.sh` reads the seed location from `GOVERNANCE_ROOT`; the `LICENSE` check moved to `package-release.sh`.
 - Seed files no longer name this repository's paths or wording (`CONTEXT-MODEL.md`, `SPEECHACT.md` example, `prompts/release.md`, `prompts/README.md`); `HOW-TO.md` and the spec describe the package layout.

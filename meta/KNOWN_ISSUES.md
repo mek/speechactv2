@@ -8,12 +8,6 @@ Observed with fixtures: it accepts duplicate ids, id/filename mismatch, a one-ch
 
 Scope: `sa-006` (integrity checks and fixtures) and v0.3.0.
 
-### Release gate is stated inconsistently
-
-README, CI, and `HOW-TO.md` use three scripts; `AGENTS.md`, `release-policy.md`, `drift-check.md`, and `prompts/release.md` use two, omitting `check-canonical-sync.sh`.
-
-Scope: `sa-005`.
-
 ### LICENSE is checked only at packaging
 
 `check-docs-freshness.sh` no longer checks `LICENSE`; `package-release.sh` does (D-0009). A missing license is caught at release, not on every branch.

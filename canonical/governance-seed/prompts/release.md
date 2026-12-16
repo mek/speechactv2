@@ -19,15 +19,14 @@ The validation scripts and the `GOVERNANCE_ROOT` setting are described in `HOW-T
 
 Before tagging, verify each item:
 
-- [ ] `sh tools/check-docs-freshness.sh` passes (exit 0)
-- [ ] `sh tools/check-speechacts.sh` passes (exit 0)
-- [ ] `CHANGELOG.md` has an entry for this version with today's date
+- [ ] The release gate in `AGENTS.md` ("Before Releasing") passes; report each script's result
+- [ ] The `CHANGELOG.md` entry for this version carries today's date
 - [ ] All accepted `directive` speech acts for this release scope are implemented or explicitly deferred
 - [ ] `STATUS.md` reflects the current completion state
 
 # Actions
 
-1. Run both validation scripts and report results.
+1. Run the validation scripts named by the release gate and report results.
 2. If validation fails, identify and fix each failure before proceeding.
 3. Update `CHANGELOG.md` with the release entry if not already done.
 4. Record a `declaration` speech act for the release:
@@ -40,6 +39,6 @@ Before tagging, verify each item:
 
 # Constraints
 
-- Do not tag if any validation script fails.
+- Do not tag if the release gate fails.
 - Do not modify canonical files during a release unless a pre-release speech act authorizes the change.
 - State explicitly if any item on the checklist cannot be verified.

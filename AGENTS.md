@@ -66,9 +66,13 @@ Do not redefine concerns owned by a canonical authority. The canonical authoriti
 
 ## Before Releasing
 
-- Run `check-docs-freshness.sh` and `check-speechacts.sh`.
-- Ensure `CHANGELOG.md` has an entry for the release version.
-- Confirm no accepted directive is left unimplemented for this release scope.
+The **release gate** is the set of conditions below. Other documents reference it; they do not restate it.
+
+- `check-docs-freshness.sh` and `check-speechacts.sh` pass, along with any further validation the repository defines for releases.
+- `CHANGELOG.md` has an entry for the release version.
+- No accepted directive is left unimplemented for this release scope.
+
+Tagging and pushing are Declarations; they need explicit authorization (see Felicity Gate).
 
 ## Scope Discipline
 

@@ -23,7 +23,7 @@
 
 ## Accepted Commissives
 
-Tracked in `STATUS.md`. `sa-003` and `sa-004` done. `sa-005`, `-006`, `-007` open.
+Tracked in `STATUS.md`. `sa-003`, `sa-004`, `sa-005` done. `sa-006`, `-007` open.
 
 ## Not Started / Stub
 

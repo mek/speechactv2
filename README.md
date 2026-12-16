@@ -32,7 +32,7 @@ The seed also bundles the `speechact` agent skill at `skills/speechact/`. The sk
 | `check-canonical-sync.sh` | Verify root-level dogfood files match their canonical counterparts |
 | `package-release.sh` | Package the governance seed, the two validation scripts, and the license into a wrapped release archive |
 
-Run all three check scripts before tagging a release.
+The release gate is defined in `AGENTS.md`. This repository adds `check-canonical-sync.sh` to it (see `ARCHITECTURE.md`), so run all three check scripts before tagging a release.
 
 ## Dogfood Pattern
 
@@ -49,7 +49,7 @@ Releases are Git tags. No build artifacts are required for governance-seed relea
 
 To create a release:
 
-1. Run validation: `sh tools/check-docs-freshness.sh && sh tools/check-speechacts.sh`
+1. Run validation: `sh tools/check-docs-freshness.sh && sh tools/check-speechacts.sh && sh tools/check-canonical-sync.sh`
 2. Update `CHANGELOG.md` with the release entry.
 3. Tag the commit: `git tag -a v0.1.0-governance-seed -m "Release v0.1.0-governance-seed"`
 4. Push the tag: `git push origin v0.1.0-governance-seed`

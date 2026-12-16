@@ -13,12 +13,7 @@ Semantic drift occurs when the repository's implementation, documentation, or be
 
 ### 1. Run Automated Validation
 
-```sh
-sh tools/check-docs-freshness.sh
-sh tools/check-speechacts.sh
-```
-
-Both must pass with exit code 0. Script installation and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
+Run the validation scripts named by the release gate in `AGENTS.md`. Each must exit 0. Script installation and the `GOVERNANCE_ROOT` setting are described in `HOW-TO.md`.
 
 ### 2. Review Accepted Directives
 

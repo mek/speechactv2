@@ -2,9 +2,8 @@
 
 ## Immediate (accepted commissives)
 
-1. `sa-005` — one release gate in `AGENTS.md`, referenced elsewhere
-2. `sa-006` — validator fixtures, test runner, record-integrity checks (duplicate ids, id/filename, summary length, `supersedes`, unknown fields, quoted values, CRLF)
-3. `sa-007` — low-priority audit findings; report skill-side gaps upstream
+1. `sa-006` — validator fixtures, test runner, record-integrity checks (duplicate ids, id/filename, summary length, `supersedes`, unknown fields, quoted values, CRLF)
+2. `sa-007` — low-priority audit findings; report skill-side gaps upstream
 
 ## Waiting on the principal
 

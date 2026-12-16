@@ -35,7 +35,7 @@ Obligations from accepted `commissive` speech acts. The record lifecycle has no 
 |------------|-----------|--------|
 | `sa-2026-12-16-003` | Replace the installed pre-0.2.0 skill with 0.2.0 | Done 2026-12-16: `~/.local/share/speechact` matches the source (`diff -r` clean); backup at `~/.local/share/speechact.pre-0.2.0` |
 | `sa-2026-12-16-004` | Copy-safe seed and self-sufficient release package | Done 2026-12-16 (see `CHANGELOG.md` Unreleased, D-0009) |
-| `sa-2026-12-16-005` | One release gate referenced everywhere | Open |
+| `sa-2026-12-16-005` | One release gate referenced everywhere | Done 2026-12-16 (D-0010) |
 | `sa-2026-12-16-006` | Validator fixtures and record-integrity checks | Open |
 | `sa-2026-12-16-007` | Low-priority audit findings and upstream report | Open |
 

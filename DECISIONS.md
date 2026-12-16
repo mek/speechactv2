@@ -42,3 +42,7 @@ The scripts stay outside the seed so the seed keeps no repository-layout assumpt
 
 Seed files describe locations by role ("the governance seed directory"), not by this repository's paths (D-0004).
 
+## D-0010: The release gate is defined once in `AGENTS.md`; repository-specific checks extend it
+
+`AGENTS.md` ("Before Releasing") is the only place that defines the release gate. The seed gate names the two scripts that ship in release packages and allows further repository-defined validation. `check-canonical-sync.sh` is not shipped, because it checks this repository's dogfood copies (D-0006, D-0009), so it is declared in `ARCHITECTURE.md` as this repository's extension. Other documents reference the gate and do not restate its items.
+

@@ -44,7 +44,7 @@ Each file exists at both `canonical/governance-seed/<FILE>` and `<FILE>` (root d
 
 - Tags are the only official release boundary
 - Tag format: `vMAJOR.MINOR.PATCH[-label]`
-- Must pass all 3 check scripts before tagging (canonical docs currently list 2; see `sa-005`)
+- Release gate defined once in `AGENTS.md` (2 shipped scripts + CHANGELOG + directives); this repo adds `check-canonical-sync.sh` (D-0010)
 - Package: one wrapped directory with `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE (D-0009)
 - Adopters locate the seed via `GOVERNANCE_ROOT` (default `canonical/governance-seed`)
 - CI enforces on every tag push and branch/MR
