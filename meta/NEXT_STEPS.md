@@ -12,7 +12,7 @@ The one-line summary is `next_action` and `waiting_on` in `meta/status.yaml`.
 
 ## Before a release
 
-- Release v0.2.0 (D-0014, `sa-2026-12-16-011`, accepted): push `main`, wait for a passing branch pipeline, date the changelog entry, record the release declaration and a verification record, then tag. Push and tag each need your authorization.
+- Release v0.2.0 (D-0014, `sa-2026-12-16-011`, accepted): wait for a passing GitHub Actions run on `main` (D-0015), date the changelog entry, record the release declaration and a verification record, then tag. Push and tag each need your authorization.
 - Later, not a release blocker: promote `specs/speechact-v2.md` from Draft to Accepted via a speech act
 
 ## Roadmap

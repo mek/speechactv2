@@ -19,7 +19,8 @@ See `meta/status.yaml`. No release tag exists; v0.2.0 is the next tag (D-0014). 
 | `tools/check-canonical-sync.sh` | Complete |
 | `tools/package-release.sh` — wrapped package: `governance-seed/`, `tools/` (2 scripts), README, CHANGELOG, LICENSE | Complete |
 | `examples/minimal-repo/` + 1 generic record | Complete |
-| `.gitlab-ci.yml` (validate + package) | Present; not run this session |
+| `.github/workflows/governance.yml` (validate in alpine + package on tags) | Present; no run recorded yet (D-0015) |
+| `.gitlab-ci.yml` | Legacy, inactive on GitHub |
 | Root docs, `meta/`, `prompts/session-closeout.md`, `prompts/archive/`, `.gitignore` (ignores `dist/`) | Complete |
 | `specs/speechact-v2.md` | Draft (0.2.0) |
 

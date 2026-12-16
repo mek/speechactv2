@@ -1,0 +1,7 @@
+id: sa-2026-12-16-012
+type: declaration
+summary: CI for this repository runs on GitHub Actions through .github/workflows/governance.yml
+status: draft
+date: 2026-12-16
+author: claude
+context: The repository moved from GitLab to GitHub, so .gitlab-ci.yml no longer runs. The workflow runs on branch and tag pushes, runs the release gate in alpine:latest, and on tags builds the release package (D-0015). Draft until the principal accepts it.

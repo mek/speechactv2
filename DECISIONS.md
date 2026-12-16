@@ -98,3 +98,11 @@ The next release tag is `v0.2.0`, without a label, matching the roadmap heading,
 
 `specs/speechact-v2.md` is released as Draft, and the changelog says so. Promoting it to Accepted is a later speech act, not a release blocker. The tag is created only after the branch pipeline passes on the pushed `main`; the remaining steps are in `sa-2026-12-16-011`, accepted by the principal.
 
+## D-0015: CI runs on GitHub Actions
+
+Status: accepted. Date: 2026-12-16.
+
+The repository moved from GitLab to GitHub, where `.gitlab-ci.yml` does not run. `.github/workflows/governance.yml` is now the CI definition, and the release boundary stays the Git tag. The workflow runs on branch and tag pushes only, not pull request events, so a branch with an open pull request does not run twice (the earlier GitLab choice). Its `validate` job runs the five gate commands inside `alpine:latest` through `docker run`. A container job is not used, because JavaScript actions need a glibc runtime. Its `package` job runs on tags after `validate` and uploads `dist/` for 30 days. Actions are pinned by commit SHA and the token has `contents: read`.
+
+Not carried over: the GitLab SAST and secret-detection templates have no equivalent in this workflow. Secret scanning on GitHub is a repository setting whose state is not verified. `.gitlab-ci.yml` stays in the tree, inactive, until the principal decides to remove it. The release steps in D-0014 and `sa-2026-12-16-011` apply with "branch pipeline" meaning the GitHub Actions run.
+

@@ -55,7 +55,7 @@ To create a release:
 3. Tag the commit: `git tag -a <version> -m "Release <version>"`
 4. Push the tag: `git push origin <version>`
 
-GitLab CI runs governance validation on every push and tag. See `.gitlab-ci.yml`.
+GitHub Actions runs governance validation on every branch and tag push, and builds the release package on tags. See `.github/workflows/governance.yml`.
 
 ## Consuming the Governance Seed
 
@@ -87,7 +87,8 @@ speechactv2/
   ARCHITECTURE.md                   system design and constraints
   AGENTS.md ... SEMANTIC-TRACEABILITY.md
                                     synchronized dogfood copies of the six authority files
-  .gitlab-ci.yml                    governance validation and packaging
+  .github/workflows/governance.yml  governance validation and packaging (GitHub Actions)
+  .gitlab-ci.yml                    legacy GitLab CI; does not run on GitHub
   .gitattributes                    keeps the CRLF test fixture unchanged
 
   canonical/governance-seed/        reusable governance files (copy into other repos)

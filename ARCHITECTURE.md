@@ -47,7 +47,7 @@ See `canonical/governance-seed/prompts/README.md` for the full conceptual model 
 - Releases are Git tags in the format `vMAJOR.MINOR.PATCH[-label]`.
 - Tags are the only official release boundary.
 - No build artifacts are required for governance-seed releases. `package-release.sh` builds an optional archive with one top-level directory containing `governance-seed/`, `tools/`, `README.md`, `CHANGELOG.md`, and `LICENSE` (D-0009).
-- GitLab CI enforces governance validation before tagging is effective (runs on `$CI_COMMIT_TAG`).
+- GitHub Actions (`.github/workflows/governance.yml`) runs governance validation on every branch and tag push and builds the release package on tags (D-0015). A tag whose run fails is not an official release.
 - See `canonical/governance-seed/governance/release-policy.md` for the full release process.
 
 ## Tooling Constraints

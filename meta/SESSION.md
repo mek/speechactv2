@@ -6,6 +6,8 @@
 
 ## Last Completed Work
 
+- CI moved to GitHub Actions: `.github/workflows/governance.yml`, D-0015, `sa-012` (draft). Uncommitted.
+- Release decision recorded (D-0014, `sa-011` accepted). `main` pushed to `origin`; no tag.
 - Machine-readable state: `meta/status.yaml`, `meta/verifications/`, `tools/check-status.sh`, 22 status fixtures (`sa-010`, D-0013). Uncommitted.
 - `sa-009` done: `examples/minimal-repo` is generic; the two repo-specific records moved to `speechacts/` unchanged (uncommitted).
 - Decisions applied: optional `accepted_by` on records (`sa-008`, D-0012); status and date on every `DECISIONS.md` entry; `sa-009` recorded as a draft. Remote tags checked: none exist.
@@ -18,8 +20,8 @@
 
 ## Current Status
 
-Position: `meta/status.yaml`. Latest verification: `meta/verifications/`. Session commits `dfc84f5` to `574db28` are local; `origin/main` is at `c435a57`. The machine-readable state change (`sa-2026-12-16-010`, D-0013) is uncommitted.
+Position: `meta/status.yaml`. Latest verification: `meta/verifications/`. `main` was pushed to `origin` at `16a2164`. The GitHub Actions workflow (D-0015, `sa-2026-12-16-012`) is uncommitted.
 
 ## Immediate Next Task
 
-Commit the machine-readable state change. Then see `meta/NEXT_STEPS.md`.
+See `next_action` in `meta/status.yaml`, then `meta/NEXT_STEPS.md`.
